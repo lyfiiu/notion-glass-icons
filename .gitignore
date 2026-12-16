@@ -1,0 +1,61 @@
+# Notion Glass Icons - public repository whitelist.
+# Everything at the top level is ignored unless listed below, so new
+# local files (device dumps, keystores, builds) never get committed by accident.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/LICENSE-APACHE
+!/NOTICE
+!/CHANGELOG.md
+!/docs/
+!/.github/
+!/tools/
+!/custom/
+!/third_party/
+
+# Toolchain, signing keys, build outputs, release assets (APKs go to GitHub Releases)
+.sdk/
+build/
+dist/
+work/
+*.apk
+*.apks
+*.aab
+*.keystore
+*.jks
+*.idsig
+ks_pass.txt
+private_needles.txt
+local.properties
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Private / personal data: never publish
+custom/overrides_private.json
+tools/icondumper/adb.ps1
+launcher*.txt
+labels.json
+mapping.json
+**/originals/
+*.adb.txt
+*serial*
+
+# Third-party commercial assets (iGlass Dark). Used only by the personal build.
+custom/iconback*.png
+custom/iconmask.png
+
+# Large upstream lookups (re-download with: python tools/coverage.py fetch)
+third_party/appfilters/
+third_party/**/*.zip
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

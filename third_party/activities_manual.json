@@ -1,0 +1,7 @@
+{
+ "_comment": "Launcher activities not present in any appfilter we have, inferred from sibling builds of the same app or the publisher's SDK pattern. Unverified until a device or icon request confirms them.",
+ "com.papegames.lysk": {"activity": "com.paper.x3sdk.X3UnityPlayerActivityForPaperSDK", "note": "inferred from com.papegames.lysk.en / .tw"},
+ "com.shanbay.words": {"activity": "com.shanbay.core.splash.SplashActivity", "note": "inferred from com.shanbay.sentence (same Shanbay core)"},
+ "com.netease.onmyoji": {"activity": "com.netease.ntunisdk.external.protocol.ProtocolLauncher", "note": "inferred NetEase unisdk launcher, as used by com.netease.dwrg and com.netease.race"},
+ "com.netease.party": {"activity": "com.netease.ntunisdk.external.protocol.ProtocolLauncher", "note": "inferred NetEase unisdk launcher; the vivo build uses com.netease.party.vivo.unisdk.switchlaunchicon.alias_default"}
+}

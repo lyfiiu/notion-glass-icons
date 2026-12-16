@@ -1,0 +1,178 @@
+Notion Glass Icons
+Copyright 2026 Liyifu and contributors
+
+This product is an icon pack whose glyphs are derived from the third-party
+works listed below, together with original glyphs and code written for this
+project. Every third-party glyph was normalized to a common 192 x 192 line-art
+format, recoloured to white (#F6F6F6), given a hand-drawn ink-wobble filter,
+and composited onto a dark liquid-glass tile. These are modifications within
+the meaning of Apache-2.0 section 4(b), CC BY 4.0 section 1(a), and
+CC BY-SA 4.0 section 1(a).
+
+===============================================================================
+1. UPSTREAM ICON ARTWORK SOURCES (recoloured, restyled, rendered into the APK)
+===============================================================================
+
+1.1 Lawnicons (base release, develop HEAD, and open pull requests)
+    Repository:  https://github.com/LawnchairLauncher/lawnicons
+    Attribution: Copyright (c) the Lawnicons contributors (Lawnchair)
+    License:     Apache License, Version 2.0 (see LICENSE-APACHE)
+    Used for:    Glyph SVGs (including dynamic calendar glyphs 1-31) and
+                 appfilter component mappings.
+    Changes:     Stroke colour, scale, hand-drawn wobble filter, glass tile
+                 background, WebP raster export, merged appfilter.
+
+1.2 Arcticons (base release and open pull requests)
+    Repository:  https://github.com/Arcticons-Team/Arcticons
+    Attribution: Copyright (c) Arcticons Team (Donnnno) and contributors
+    License:     Creative Commons Attribution-ShareAlike 4.0 International
+                 (CC BY-SA 4.0, see LICENSE;
+                 https://creativecommons.org/licenses/by-sa/4.0/)
+                 (The Arcticons app source code is GPL-3.0; no Arcticons
+                 code is used in this project.)
+    Used for:    Glyph SVGs and appfilter component mappings for apps that
+                 Lawnicons does not cover.
+    Changes:     Rescaled from 48 x 48 to 192 x 192, outer frame removed
+                 where appropriate, adaptive stroke width (10 / 8.5 / 7),
+                 stroke colour, hand-drawn wobble filter, glass tile
+                 background, WebP raster export.
+
+1.3 Additional Apache-2.0 Open-Source Lawnicons Forks & Packs
+    All licensed under the Apache License, Version 2.0 (see LICENSE-APACHE).
+    Used for: Additional monochrome glyph SVGs and appfilter mappings for
+    uncovered apps. Changes: normalized to 192 x 192 stroke format, recoloured,
+    hand-drawn wobble filter, glass tile background, WebP raster export.
+    - cayicons_revived (derived from caiyi0577/cayicons)
+      https://github.com/ShionKanagawa/cayicons_revived
+      Attribution: Cayicons / cayicons_revived contributors
+    - flumpyflarb/lawnicons
+      https://github.com/flumpyflarb/lawnicons
+      Attribution: flumpyflarb and Lawnicons contributors
+    - Unofficial-Life/lawnicons
+      https://github.com/Unofficial-Life/lawnicons
+      Attribution: Unofficial-Life and Lawnicons contributors
+    - Moto-Icons/lawniconsMoto
+      https://github.com/Moto-Icons/lawniconsMoto
+      Attribution: Moto-Icons / lawniconsMoto contributors
+    - SARRAF-5757/Saricons
+      https://github.com/SARRAF-5757/Saricons
+      Attribution: SARRAF-5757 / Saricons contributors
+    - KZacharski/PufferIcons
+      https://github.com/KZacharski/PufferIcons
+      Attribution: KZacharski / PufferIcons contributors
+
+1.4 Simple Icons
+    Repository:  https://github.com/simple-icons/simple-icons
+    Attribution: Simple Icons contributors
+    License:     CC0 1.0 Universal (Public Domain Dedication;
+                 https://creativecommons.org/publicdomain/zero/1.0/)
+    Used for:    Selected monochrome brand SVGs matched to verified uncovered
+                 Android packages.
+    Changes:     Converted to 192 x 192 outline strokes, recoloured, hand-drawn
+                 wobble filter, glass tile background, WebP raster export.
+
+1.5 selfh.st/icons
+    Repository:  https://github.com/selfhst/icons
+    Attribution: selfh.st/icons contributors
+    License:     Creative Commons Attribution 4.0 International (CC BY 4.0;
+                 https://creativecommons.org/licenses/by/4.0/)
+    Used for:    Selected monochrome SVGs matched to verified uncovered FOSS /
+                 self-hosted Android apps.
+    Changes:     Converted to 192 x 192 outline strokes, recoloured, hand-drawn
+                 wobble filter, glass tile background, WebP raster export.
+
+===============================================================================
+2. COMPONENT MAPPING LOOKUP SOURCES (ZERO artwork and ZERO code imported)
+===============================================================================
+
+The following open-source icon packs and public request datasets were consulted
+solely to verify factual Android interoperability identifiers
+(`ComponentInfo{package/activity}`) so existing glyphs in our catalog can match
+regional builds, activity aliases, and OEM variants. No icon artwork, no source
+code, and no verbatim XML/JSON files from these projects are included in this
+repository or in the released APK.
+
+Permissive / Creative Commons sources:
+- 8OS-IconPack (Apache-2.0): https://github.com/Sonic853/8OS-IconPack
+- Adaptkons (Apache-2.0): https://github.com/TolLescnq7/Adaptkons
+- akiba-os-android-theme (MIT): https://github.com/Sakayanagi911/akiba-os-android-theme
+- Amphetamine (CC BY-SA 4.0): https://github.com/PrunedNeuron/Amphetamine
+- AndroidCyberpankIcons (BSD-3-Clause): https://github.com/privatgt/AndroidCyberpankIcons
+- CircoIconPack (Apache-2.0): https://github.com/Mookiies/CircoIconPack
+- CoolapkIconPack (Apache-2.0): https://github.com/liubaoyua/CoolapkIconPack
+- CoreBuildsApps (MIT): https://github.com/brevityA/CoreBuildsApps
+- cuscon (Apache-2.0): https://github.com/MiepHD/cuscon
+- Delta Icons app metadata (Apache-2.0; CC BY-NC-ND icons excluded): https://github.com/Delta-Icons/android
+- dollphone (Apache-2.0): https://gitlab.com/haleyhalcyon/dollphone
+- GreatFreedom (Apache-2.0): https://github.com/elelinux/GreatFreedom
+- gruvbox-mobile-icons (Apache-2.0): https://github.com/sabarinathan1611/gruvbox-mobile-icons
+- H2Icons (MIT): https://github.com/lanx-x/H2Icons
+- H-Styles_Icon_Packs (CC BY-SA 4.0): https://github.com/LuoJuly/H-Styles_Icon_Packs
+- hydra (CC0-1.0): https://github.com/vaimalaviya1233/hydra
+- iconix (Apache-2.0): https://github.com/cueco/iconix
+- iOSIconPack (MIT): https://github.com/SysAdminDoc/iOSIconPack
+- Lawnicons previous release metadata (Apache-2.0): https://github.com/LawnchairLauncher/lawnicons
+- Material-Glass (Apache-2.0): https://github.com/PitchedApps/Material-Glass
+- MaterialOS android-icon-pack (CC BY 4.0): https://github.com/materialos/android-icon-pack
+- Meta-Icon-Pack (CC BY-SA 4.0): https://github.com/pzcn/Meta-Icon-Pack
+- Minma-Icon-Pack-NEXT (Apache-2.0): https://github.com/Kdroidwin/Minma-Icon-Pack-NEXT
+- monocons-android (Apache-2.0; mappings only): https://github.com/k4ustu3h/monocons-android
+- Oblatum_IconPack appfilter (CC BY 4.0; CC BY-NC-ND icons excluded): https://github.com/Oblatum/Oblatum_IconPack
+- Oblatum-IconPack-Reborn (CC BY-SA 4.0): https://github.com/Oblatum/Oblatum-IconPack-Reborn
+- OneSeriesStarter (Apache-2.0): https://github.com/HowieHChen/OneSeriesStarter
+- phosphor-icons/android (CC BY-SA 4.0): https://github.com/phosphor-icons/android
+- smartisan-icon-pack (Apache-2.0): https://github.com/Leilei332/smartisan-icon-pack
+- smooty (Apache-2.0): https://github.com/xbloker/smooty
+- VOID_UI_Android (MIT; mappings only): https://github.com/angusm99/VOID_UI_Android
+- zooiconpack (Apache-2.0): https://github.com/masonyan/zooiconpack
+
+Additional factual package/activity reference lookups (zero artwork/code/files):
+- Ameixa (GPL-3.0): https://gitlab.com/xphnx/ameixa
+- Ameixa-FOSS-Icons (GPL-3.0): https://github.com/vaginessa/Ameixa-FOSS-Icons
+- Arcticons public appfilter/request datasets: https://arcticons.com/assets/combined_appfilter.json, https://arcticons.com/assets/requests.json, https://arcticons.com/assets/updatable.json
+- Arcticons Crowdsource_Appfilter (GPL-3.0): https://github.com/Arcticons-Team/Crowdsource_Appfilter
+- BaiMeStyle (GPL-3.0): https://github.com/ommiao/BaiMeStyle
+- Cashew-Icon-Pack (GPL-3.0): https://github.com/ca1o5r/Cashew-Icon-Pack
+- Frost (GPL-3.0): https://github.com/dkanada/frost
+- lawnicons-requests-dashboard (GPL-3.0): https://github.com/LawnchairLauncher/lawnicons-requests-dashboard
+- LumineageIcons (GPL-3.0): https://github.com/lixkote/LumineageIcons
+- monocons-requests-dashboard (GPL-3.0): https://github.com/k4ustu3h/monocons-requests-dashboard
+- Popcons (GPL-3.0): https://github.com/Wil-Design/Popcons
+- Snow (GPL-3.0): https://github.com/baitmooth/snow
+- SorceryIconPack (GPL-2.0): https://github.com/sorcererxw/SorceryIconPack
+- theia-icon-theme (GPL-3.0): https://github.com/varlesh/theia-icon-theme
+- Ubuntu_touch_iconPack (GPL-3.0): https://github.com/Rminsh/Ubuntu_touch_iconPack
+- XperiaIcons (GPL-3.0): https://github.com/josezurita/XperiaIcons
+
+===============================================================================
+3. ORIGINAL WORK IN THIS REPOSITORY
+===============================================================================
+
+All custom glyphs in custom/*.svg, the procedural glass tile generator
+(tools/make_glass.py), and all build/pipeline scripts in tools/ were written
+specifically for this project.
+
+===============================================================================
+4. LICENSING SUMMARY
+===============================================================================
+
+- Icon artwork (custom/*.svg, every rendered icon, and the icon resources
+  inside the released APK) is distributed under CC BY-SA 4.0 (LICENSE).
+  This is required by the ShareAlike term of the Arcticons-derived icons.
+  Apache-2.0, CC BY 4.0, and CC0-1.0 all permit their covered or derived
+  material to be included in a combined CC BY-SA 4.0 artwork distribution
+  provided this NOTICE, LICENSE-APACHE, license links, and the modification
+  notes above are preserved.
+- Source code (tools/*.py and the generated Android APK stub) is licensed
+  under the Apache License, Version 2.0 (LICENSE-APACHE).
+
+===============================================================================
+5. TRADEMARKS & DISCLAIMER
+===============================================================================
+
+App names, logos, and the shapes they are based on belong to their respective
+owners. They are used solely to identify the application each icon replaces.
+This project is not affiliated with or endorsed by Notion Labs, any device
+manufacturer, any app vendor, or the authors of any commercial icon pack.
+No assets from any third-party commercial icon pack are included in this
+repository or in the public APK.

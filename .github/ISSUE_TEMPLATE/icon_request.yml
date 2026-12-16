@@ -1,0 +1,39 @@
+name: Icon request / 图标申请
+description: Request an icon for an app that the pack does not cover yet. 申请尚未收录的应用图标。
+title: "[Icon request] "
+labels: ["icon request"]
+body:
+  - type: input
+    id: app_name
+    attributes:
+      label: App name / 应用名称
+      placeholder: 例如 抖音 / e.g. Douyin
+    validations:
+      required: true
+  - type: input
+    id: store_link
+    attributes:
+      label: Store link / 商店链接
+      description: Google Play, Galaxy Store, 应用宝, official site, ...
+  - type: textarea
+    id: components
+    attributes:
+      label: Component(s) / 组件
+      description: |
+        One per line, format `ComponentInfo{package/activity}`.
+        Nova: long-press the icon > Edit. adb: `adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER <package>`.
+        每行一个，格式 `ComponentInfo{包名/activity}`。获取方法见 README。
+      placeholder: ComponentInfo{com.example.app/com.example.app.MainActivity}
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Original icon / 原图标
+      description: Paste a screenshot of the original icon. 请粘贴原图标截图。
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / 备注
+      description: Key elements that must be kept, alternative activities, etc. 需要保留的关键元素等。
