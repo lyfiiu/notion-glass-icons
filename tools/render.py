@@ -294,6 +294,7 @@ def calendar_drawables(calendars, available_names):
 def assemble(scratch: Path = DEFAULT_SCRATCH):
     cat = load_catalog(scratch)
     icons = cat["icons"]
+    aliases = cat.get("aliases") or {}
     custom_svgs = {p.stem: p for p in CUSTOM.glob("*.svg")}
     overrides = {k: v.replace("-", "_") for k, v in _as_dict(_load_json(CUSTOM / "overrides.json", {})).items()}
     over_priv = {k: v.replace("-", "_") for k, v in _as_dict(_load_json(CUSTOM / "overrides_private.json", {})).items()}
@@ -313,33 +314,46 @@ def assemble(scratch: Path = DEFAULT_SCRATCH):
             return icons[name]
         return None
 
+    def canonical_name(name):
+        if not name:
+            return name
+        if name in custom_svgs or name in icons:
+            return name
+        if name in aliases and aliases[name] in icons:
+            return aliases[name]
+        stripped = re.sub(r"(?:_2)+$", "", name)
+        if stripped != name and (stripped in custom_svgs or stripped in icons):
+            return stripped
+        return name
+
     recs = {}
     for c, d in cat["components"].items():
         pkg, act = comp_pkg(c)
         if pkg:
             recs[c] = {"component": c, "pkg": pkg, "activity": act, "drawable": d, "source": "catalog",
-                       "in_catalog": True, "device": False}
+                       "icon_source": icons.get(d, {}).get("source", "catalog"), "in_catalog": True, "device": False}
     for m in _load_json(BUILD / "mapping.json", []):
         c = m["component"]
         r = recs.get(c)
         if r is None:
             r = recs[c] = {"component": c, "pkg": m["pkg"], "activity": m["activity"], "drawable": None,
-                           "source": "missing", "in_catalog": False}
+                           "source": "missing", "icon_source": "missing", "in_catalog": False}
             d = (m.get("drawable") or "").replace("-", "_")
             if d and resolve(d):
-                r.update(drawable=d, source="device")
+                r.update(drawable=d, source="device", icon_source=resolve(d)["source"])
         r["device"] = True
     for c, g in ex_comp.items():
         pkg, act = comp_pkg(c)
         if not pkg:
             continue
         r = recs.setdefault(c, {"component": c, "pkg": pkg, "activity": act, "in_catalog": False, "device": False})
-        r.update(drawable=g, source="custom")
+        r.update(drawable=g, source="custom", icon_source="custom")
     for r in recs.values():
         if r["component"] in ex_comp:
             pass
         elif r["pkg"] in over_priv or r["pkg"] in overrides or r["pkg"] in ex_pkg:
-            r.update(drawable=over_priv.get(r["pkg"]) or overrides.get(r["pkg"]) or ex_pkg[r["pkg"]], source="custom")
+            r.update(drawable=over_priv.get(r["pkg"]) or overrides.get(r["pkg"]) or ex_pkg[r["pkg"]],
+                     source="custom", icon_source="custom")
         r["private"] = r["pkg"] in private
 
     # Assemble dynamic calendar entries (deduped by component, excluding private packages)
@@ -363,12 +377,15 @@ def assemble(scratch: Path = DEFAULT_SCRATCH):
     # Only retain drawables actually referenced by components, dynamic calendars, or pack launcher icon.
     used = {}
     for r in recs.values():
+        r["drawable"] = canonical_name(r["drawable"])
         info = resolve(r["drawable"])
         if info is None:
             if r["drawable"]:
                 print("NO SOURCE", r["component"], r["drawable"])
-            r.update(drawable="generic_app", source="fallback")
+            r.update(drawable="generic_app", source="fallback", icon_source="custom")
             info = resolve("generic_app")
+        else:
+            r["icon_source"] = info.get("source", r.get("icon_source", "catalog"))
         used[r["drawable"]] = info
     for cal in calendars:
         for day in range(1, 32):

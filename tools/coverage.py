@@ -39,7 +39,7 @@ STROKES_JSON = ROOT / "third_party" / "arcticons_strokes.json"  # per-glyph stro
 MAX_CATALOG_DRAWABLES = 62000  # headroom under Android aapt2's 65,535 drawable hard limit for custom/system icons
 EXTRA_ORDER = ("oem_systems.json", "root_lsp.json", "packs.json")
 
-STROKE = 10.0         # visual stroke width in 192-space (Lawnicons uses 12; 10 keeps Arcticons detail open)
+STROKE = 11.0         # visual stroke width in 192-space (Lawnicons uses 12; 11 matches Lawnicons bold weight)
 BOX = (22.0, 170.0)   # Lawnicons geometry box
 MAX_UPSCALE = 1.45    # limit when refitting content after frame removal
 
@@ -327,7 +327,7 @@ def cmd_convert(argv):
 
 # ---------------------------------------------------------------- adaptive stroke
 
-TUNE_STEPS = (10.0, 8.5, 7.0)
+TUNE_STEPS = (11.0, 9.0, 7.5)
 TUNE_PX = 128
 TUNE_GRID = 10
 
@@ -660,6 +660,9 @@ def cmd_catalog(argv):
             rank[d] = 0
         return d
 
+    # Track per-package Lawnicons drawables so single-drawable Lawnicons packages never get
+    # hijacked by secondary Arcticons / extra-pack activities (e.g. ReactivateActivity, IconChangeAliasId*).
+    lawn_pkg_drawables = {}  # pkg -> set of canonical Lawnicons drawables
     n_lawn_items = 0
     for c, d, name in _items(LAWN / "app" / "assets" / "appfilter.xml"):
         c = _norm_comp(c)
@@ -667,9 +670,37 @@ def cmd_catalog(argv):
             continue
         nd = use_lawn(d)
         comps[c] = nd
+        lawn_pkg_drawables.setdefault(_comp_pkg(c), set()).add(nd)
         n_lawn_items += 1
         if name:
             names.setdefault(nd, name)
+
+    # Single-drawable Lawnicons packages get strict package-level Lawnicons priority.
+    # Multi-drawable Lawnicons packages (e.g. Settings/Contacts/Google/Shortcuts) stay component-exact,
+    # EXCEPT well-known single-brand apps where Lawnicons only has extra mod/alt aliases.
+    MULTI_PKG_CANONICAL = {
+        "org.telegram.messenger": "telegram",
+        "org.telegram.messenger.web": "telegram",
+        "com.google.android.youtube": "youtube",
+        "com.spotify.music": "spotify",
+        "com.ss.android.ugc.aweme": "tiktok",
+        "com.zhiliaoapp.musically": "tiktok",
+        "com.miHoYo.Yuanshen": "genshin_impact",
+        "tv.danmaku.bili": "bilibili",
+        "com.openai.chatgpt": "chatgpt",
+        "com.snapchat.android": "snapchat",
+        "com.facebook.lite": "facebook_lite",
+        "com.roblox.client": "roblox",
+        "org.mozilla.firefox": "firefox",
+        "ch.protonmail.android": "proton_mail",
+        "ch.protonvpn.android": "proton_vpn",
+    }
+    lawn_canon_pkg = {}  # pkg -> canonical Lawnicons drawable
+    for pkg, ds in lawn_pkg_drawables.items():
+        if len(ds) == 1:
+            lawn_canon_pkg[pkg] = next(iter(ds))
+        elif pkg in MULTI_PKG_CANONICAL and MULTI_PKG_CANONICAL[pkg] in ds:
+            lawn_canon_pkg[pkg] = MULTI_PKG_CANONICAL[pkg]
 
     # --- 2. Arcticons (rank 1: assets/appfilter.xml + newicons/appfilter.xml)
     arc_svgs = {p.stem: p for p in OUT192.glob("*.svg")}
@@ -683,7 +714,11 @@ def cmd_catalog(argv):
             rank[nd] = 1
         return arc_map[stem]
 
+    # Map replaced Arcticons drawable names (e.g. `iqiyi_2`, `xianyu`, `winlator_2`) to their
+    # winning Lawnicons canonical drawable so extra_mappings & custom JSON references never break!
+    replaced_arc_to_lawn = {}  # old arc drawable name / stem -> canonical Lawnicons drawable
     n_arc_comp = 0
+    n_lawn_pkg_enforced = 0
     arc_files = [ARC / "app" / "src" / "main" / "assets" / "appfilter.xml", ARC / "newicons" / "appfilter.xml"]
     for af in arc_files:
         if not af.exists():
@@ -691,6 +726,17 @@ def cmd_catalog(argv):
         for c, d, name in _items(af):
             c = _norm_comp(c)
             if not c or _comp_pkg(c) in private_pkgs or c in comps or d not in arc_svgs:
+                continue
+            pkg = _comp_pkg(c)
+            if pkg in lawn_canon_pkg:
+                # Package already has a canonical Lawnicons glyph: keep the component mapped to Lawnicons
+                canon = lawn_canon_pkg[pkg]
+                comps[c] = canon
+                replaced_arc_to_lawn.setdefault(d, canon)
+                base_d = _res_name(d)
+                replaced_arc_to_lawn.setdefault(base_d, canon)
+                replaced_arc_to_lawn.setdefault(f"{base_d}_2", canon)
+                n_lawn_pkg_enforced += 1
                 continue
             nd = use_arc(d)
             comps[c] = nd
@@ -718,6 +764,17 @@ def cmd_catalog(argv):
             return use_lawn(t)
         if t in lawn_by_canon:
             return use_lawn(lawn_by_canon[t])
+        if t in replaced_arc_to_lawn:
+            return replaced_arc_to_lawn[t]
+        # Fallback: strip Arcticons collision suffixes (_2, _2_2) if the base Lawnicons drawable exists
+        t_strip = re.sub(r"(?:_2)+$", "", t)
+        if t_strip != t:
+            if t_strip in icons:
+                return t_strip
+            if t_strip in lawn_map:
+                return use_lawn(t_strip)
+            if t_strip in lawn_by_canon:
+                return use_lawn(lawn_by_canon[t_strip])
         if t in arc_map:
             return arc_map[t]
         if t in arc_svgs:
@@ -734,6 +791,12 @@ def cmd_catalog(argv):
         for c, target in em.items():
             c = _norm_comp(c)
             if not c or _comp_pkg(c) in private_pkgs or c in comps:
+                continue
+            pkg = _comp_pkg(c)
+            if pkg in lawn_canon_pkg:
+                comps[c] = lawn_canon_pkg[pkg]
+                n_lawn_pkg_enforced += 1
+                n_extra_map_base += 1
                 continue
             hit = resolve_base(target)
             if hit:
@@ -754,6 +817,12 @@ def cmd_catalog(argv):
         for c, d in src_comps.items():
             c = _norm_comp(c)
             if not c or _comp_pkg(c) in private_pkgs or c in comps or not isinstance(d, str):
+                continue
+            pkg = _comp_pkg(c)
+            if pkg in lawn_canon_pkg:
+                comps[c] = lawn_canon_pkg[pkg]
+                n_lawn_pkg_enforced += 1
+                n_extra_pack_comp += 1
                 continue
             if d in src_icons:
                 if d not in local_map:
@@ -828,6 +897,37 @@ def cmd_catalog(argv):
             # Ensure launchers that ignore <calendar> (Theme Park, ColorOS, etc.) still get a static <item>
             if c not in comps and f"{pref}31" in icons:
                 comps[c] = f"{pref}31"
+
+    # If custom/calendar_static.svg exists, switch static <item> fallbacks that currently show a
+    # frozen day number (themed_icon_calendar_*, calendar_31, calendar_30, calendar_google_31, etc.)
+    # on dynamic-calendar components to the dateless `calendar_static` glyph so Theme Park never
+    # displays a frozen wrong date (while keeping all 282 <calendar prefix="themed_icon_calendar_">
+    # tags and themed_icon_calendar_1..31 drawables intact for Nova/Lawnchair/Niagara/Smart Launcher).
+    cal_static_svg = ROOT / "custom" / "calendar_static.svg"
+    if cal_static_svg.is_file():
+        if "calendar_static" not in icons:
+            used_names.add("calendar_static")
+            icons["calendar_static"] = {"svg": str(cal_static_svg.resolve()), "source": "custom"}
+            rank["calendar_static"] = 0
+        frozen_cal_re = re.compile(r"^(?:themed_icon_calendar_\d+|calendar_(?:google_|tuta_)?(?:28|30|31))$")
+        n_cal_static = 0
+        for c in cal_map:
+            cur = comps.get(c, "")
+            # Leave KashCal's explicit per-day launcher aliases (MainActivityDay1..31) alone
+            if "MainActivityDay" in c:
+                continue
+            if not cur or frozen_cal_re.match(cur):
+                comps[c] = "calendar_static"
+                n_cal_static += 1
+        # Also catch any sibling activities of dynamic-calendar packages mapped to a frozen day icon
+        cal_pkgs = {_comp_pkg(c) for c in cal_map}
+        for c, cur in list(comps.items()):
+            if "MainActivityDay" in c:
+                continue
+            if _comp_pkg(c) in cal_pkgs and frozen_cal_re.match(cur):
+                comps[c] = "calendar_static"
+                n_cal_static += 1
+        print(f"  calendar_static applied to {n_cal_static} static calendar items (kept {len(cal_map)} dynamic <calendar> tags)")
 
     # --- 5. Deduplicate identical normalized SVGs (never drop protected custom/calendar drawables)
     protected = set(cal_drawables) | (custom_svgs & set(icons)) | (custom_refs & set(icons))
@@ -912,8 +1012,9 @@ def cmd_catalog(argv):
             assert f"{pref}{day}" in icons, f"missing calendar drawable {pref}{day}"
 
     calendars = [{"component": c, "prefix": p} for c, p in sorted(cal_map.items())]
+    aliases = {k: v for k, v in sorted(replaced_arc_to_lawn.items()) if k not in icons and v in icons}
     cat = {"icons": dict(sorted(icons.items())), "components": dict(sorted(comps.items())),
-           "calendars": calendars, "names": dict(sorted(names.items())), "licenses": licenses}
+           "calendars": calendars, "aliases": aliases, "names": dict(sorted(names.items())), "licenses": licenses}
     CATALOG.write_text(json.dumps(cat, indent=0, ensure_ascii=False), encoding="utf-8")
 
     by_src_icons, by_src_comps = {}, {}
@@ -928,7 +1029,7 @@ def cmd_catalog(argv):
           f"{len(pkgs)} packages, {len(calendars)} dynamic calendars")
     print("  by source icons:", dict(sorted(by_src_icons.items())))
     print("  by source comps:", dict(sorted(by_src_comps.items())))
-    print(f"  deduped={len(remap)} pruned_unused={len(unused)} extra_map={n_extra_map_base}+{n_extra_map_new} "
+    print(f"  lawn_pkg_enforced={n_lawn_pkg_enforced} deduped={len(remap)} pruned_unused={len(unused)} extra_map={n_extra_map_base}+{n_extra_map_new} "
           f"unresolved_map={n_extra_map_unresolved} bad_svg={n_extra_bad_svg} evicted={evicted_icons}/{evicted_comps}")
 
 
@@ -1093,10 +1194,10 @@ def cmd_report(argv):
     L.append(f"Packages covered: {len(by_pkg)}. Dynamic calendars: {len(cat.get('calendars', []))}.\n")
     if STROKES_JSON.exists():
         st = json.loads(STROKES_JSON.read_text(encoding="utf-8"))
-        n85 = sum(1 for v in st.values() if v == 8.5)
-        n7 = sum(1 for v in st.values() if v == 7.0)
-        L.append(f"Arcticons conversion: 48x48 white strokes -> 192 glyphs, stroke 10 (Lawnicons use 12) for most; "
-                 f"adaptive stroke from `coverage.py tune` for dense glyphs: {n85} at 8.5, {n7} at 7 "
+        n90 = sum(1 for v in st.values() if v == 9.0)
+        n75 = sum(1 for v in st.values() if v == 7.5)
+        L.append(f"Arcticons conversion: 48x48 white strokes -> 192 glyphs, stroke 11 (Lawnicons use 12) for most; "
+                 f"adaptive stroke from `coverage.py tune` for dense glyphs: {n90} at 9, {n75} at 7.5 "
                  f"(third_party/arcticons_strokes.json). Standard outer frames are removed when the inner drawing "
                  f"is substantial. Samples: build/coverage_sample.png, build/coverage_tune_before_after.png.\n")
     if dev:

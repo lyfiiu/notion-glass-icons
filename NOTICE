@@ -33,7 +33,7 @@ CC BY-SA 4.0 section 1(a).
     Used for:    Glyph SVGs and appfilter component mappings for apps that
                  Lawnicons does not cover.
     Changes:     Rescaled from 48 x 48 to 192 x 192, outer frame removed
-                 where appropriate, adaptive stroke width (10 / 8.5 / 7),
+                 where appropriate, adaptive stroke width (11 / 9 / 7.5),
                  stroke colour, hand-drawn wobble filter, glass tile
                  background, WebP raster export.
 

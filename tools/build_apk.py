@@ -42,14 +42,82 @@ ANDROID_JAR = ROOT / ".sdk" / "android.jar"
 KEYSTORE = ROOT / ".sdk" / "release.keystore"
 DIST = ROOT / "dist"
 PKG = "com.liyifu.notionicons"
-VERSION = 8
+VERSION = 9
 APP_NAME = "Notion Icons"
 THEME_INFO = "Notion Glass Icons"
 # extra strings that must never appear in the public APK (device serials etc.), one per line;
 # kept in the gitignored .sdk folder
 NEEDLES_FILE = ROOT / ".sdk" / "private_needles.txt"
 
-VALID_RES_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+# Mod / alternate-brand / archive activity patterns that should ALWAYS sort LAST within a package
+# so package-level matchers (like Samsung Theme Park, which picks the first entry per package)
+# always pick the canonical app icon first.
+MOD_DRAWABLES = {
+    "morphe", "youtube_morphe", "ayugram", "exteragram", "nekogram",
+    "metrolist", "lmc_84", "tiktok_mod", "piliplus", "instander", "eden",
+}
+SECONDARY_ACT_RE = re.compile(
+    r"(?:ReactivateActivity|AppOpenAdActivity|DisplayLeakActivity|JojoyInstallerActivity|"
+    r"DuAd|StartActivity|IconChangeAlias|ExteraIcon|AyuGram|Momogram|Neko|morphe|CameraLauncher|"
+    r"MainActivityAlias|MainActivityDay\d+|shortcut|widget|alias)",
+    re.I,
+)
+PRIMARY_ACT_RE = re.compile(
+    r"(?:MainActivity|LauncherUI|LauncherActivity|SplashActivity|HomeActivity|AllInOneActivity|"
+    r"LaunchActivity|IconChangeDefaultAlias|DefaultIcon|MainScreenActivity|MainTabActivity)$",
+    re.I,
+)
+
+
+def _rec_sort_key(r, flavor):
+    """Canonical-first ordering within each package (prevents Theme Park first-match hijacks)."""
+    pkg = r["pkg"]
+    act = r["activity"]
+    d = r["drawable"]
+    src = r.get("source", "")
+    isrc = r.get("icon_source", "")
+
+    # 1. Source priority: custom > device launcher (personal only, never leak device priority in public!)
+    #    > lawnicons > other open packs > arcticons
+    if src == "custom" or isrc == "custom":
+        src_rank = 0
+    elif flavor == "personal" and r.get("device"):
+        src_rank = 1
+    elif isrc == "lawnicons":
+        src_rank = 2
+    elif isrc and isrc != "arcticons":
+        src_rank = 3
+    else:
+        src_rank = 4
+
+    # 2. Mod / archive / secondary alias penalty (always LAST within package)
+    is_archive = 1 if "ReactivateActivity" in act else 0
+    is_mod = 1 if (d in MOD_DRAWABLES or "morphe" in act.lower() or "exteragram" in act.lower() or "ayugram" in act.lower() or "nekogram" in act.lower() or "momogram" in act.lower()) else 0
+    is_secondary = 1 if SECONDARY_ACT_RE.search(act) else 0
+
+    # 3. Prefer activities belonging to the package namespace & standard primary activity names
+    in_pkg_ns = 0 if (act == pkg or act.startswith(pkg + ".")) else 1
+    is_primary = 0 if PRIMARY_ACT_RE.search(act) else 1
+
+    # 4. Prefer non-suffixed canonical drawable names (e.g. `spotify` over `spotify_2`)
+    has_alt_suffix = 1 if re.search(r"_(?:\d+|alt(?:_\d+)?|classic_icon|minimal_icon|retro|plus|pro)$", d) else 0
+
+    return (
+        pkg,
+        is_archive,
+        is_mod,
+        src_rank,
+        is_secondary,
+        in_pkg_ns,
+        is_primary,
+        has_alt_suffix,
+        len(act),
+        act,
+    )
+
+
+def sort_canonical(recs, flavor):
+    return sorted(recs, key=lambda r: _rec_sort_key(r, flavor))
 
 
 def run(cmd, quiet=False, **kw):
@@ -222,8 +290,11 @@ def _write_scaled_png(src: Path, dst: Path, size: int):
     im.save(dst, format="PNG", optimize=True)
 
 
+VALID_RES_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
 def build(flavor, final, calendars):
-    recs = select(final, flavor)
+    recs = sort_canonical(select(final, flavor), flavor)
     src_png = PNG / flavor
     available = {p.stem for p in src_png.glob("*.webp")}
     names = sorted(flavor_drawables(final, calendars, available, flavor))

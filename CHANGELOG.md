@@ -1,5 +1,11 @@
 # Changelog / 更新日志
 
+## v1.0.9 (2026-12-17)
+
+- **修复包名首条匹配劫持与图标回归 / Fixed package first-match hijacks & icon regressions**：同包名组件统一优先归并为 Lawnicons 主图标，并在 `appfilter.xml` / `theme_resources.xml` / `appmap.xml` 中按规范主图标优先排序（次级别名与 `ReactivateActivity` 排后），修复 Samsung Theme Park 下微信、QQ、SD Maid、网易云音乐、Spotify、YouTube、X、Telegram、小红书等上千款应用被次级细线图标覆盖的问题；同时精简 1,224 枚冗余重复图标，APK 缩减 6.6 MB（113.93 MB，**20,691** 图标 / **64,250** 组件，零组件损失）/ Enforced package-level Lawnicons priority and canonical-first per-package ordering across `appfilter.xml`, `theme_resources.xml` and `appmap.xml`, fixing Samsung Theme Park first-match hijacks on WeChat, QQ, SD Maid, NetEase Cloud Music, Spotify, YouTube, X, Telegram, Xiaohongshu and 1,000+ other apps; removed 1,224 redundant duplicate drawables while keeping all **64,250** components, shrinking the public APK by 6.6 MB to 113.93 MB (**20,691** unique icons)
+- **线条粗细与视觉一致性升级 / Bolder, unified line weight**：Arcticons 回退图标自适应线宽提升至 `11 / 9 / 7.5`，并将大批自绘图标简化重绘为统一的粗壮 `stroke 11–12` Notion 手绘线条风格（摒弃细线描边），同时将 `gogh` 重绘为可罗达（Kuroda）/ Bumped Arcticons adaptive stroke weights to `11 / 9 / 7.5` to match Lawnicons, simplified custom glyphs across the board to bold uniform `11–12` Notion line art, and redrew `gogh` as Kuroda
+- **日历静态回退优化 / Dateless static calendar fallback**：保留全部 **282** 个动态 `<calendar>` 配置（Lawnchair / Nova / Niagara / Smart Launcher 仍自动更新 1–31 日），同时将静态回退图标更换为无日期的 `calendar_static`，解决 Theme Park 下日历卡在固定错误日期「31」的问题 / Kept all **282** dynamic 1–31 `<calendar>` mappings for third-party launchers while replacing the frozen "31" static fallback with a clean dateless `calendar_static` glyph for static theme engines like Theme Park
+
 ## v1.0.8 (2026-12-16)
 
 First public release. 首个公开版本。

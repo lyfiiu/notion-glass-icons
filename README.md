@@ -10,8 +10,8 @@
 
 **Notion Glass Icons** 是一套面向全平台 Android 设备的图标包：Notion 风格的白色手绘线条图标，搭配深色液态玻璃底板。适配主流 Android 系统（One UI、ColorOS / OxygenOS / Realme UI、HyperOS / MIUI、HarmonyOS / EMUI / MagicOS、OriginOS / FuntouchOS、Nothing OS、Pixel / AOSP / LineageOS、ZenUI、Motorola、Sony Xperia、Flyme 等）的系统应用与国内外常用应用、开源软件及玩机工具，兼容所有主流桌面启动器与图标包协议。
 
-- 图标数：**21,913** 个，覆盖组件（activity）**64,250** 个
-- 支持动态日历图标（覆盖 **282** 个日历组件，在 Lawnchair、Nova、Niagara、Smart Launcher、Apex、ADW 等启动器中按 1–31 日自动更新，其他系统自动回退为静态日历图标）
+- 图标数：**20,691** 个，覆盖组件（activity）**64,250** 个
+- 支持动态日历图标（覆盖 **282** 个日历组件，在 Lawnchair、Nova、Niagara、Smart Launcher、Apex、ADW 等启动器中按 1–31 日自动更新；Theme Park 等静态主题系统自动显示简洁的无日期日历图标，不会卡在错误日期）
 - 线条图标基于 [Lawnicons](https://github.com/LawnchairLauncher/lawnicons)、[Arcticons](https://github.com/Arcticons-Team/Arcticons) 等开源图标项目，并补充了大量自绘图标（完整来源与协议见 [NOTICE](NOTICE)）
 - 未收录的应用会自动套上玻璃底板并缩放原图标，保持桌面风格统一
 - 要求 Android 8.0 及以上
@@ -25,7 +25,7 @@
 
 ### 下载
 
-在 [Releases](../../releases/latest) 页面下载最新的 `NotionGlassIcons-v1.0.8-public.apk` 并安装。
+在 [Releases](../../releases/latest) 页面下载最新的 `NotionGlassIcons-v1.0.9-public.apk` 并安装。
 
 ### 应用图标包
 
@@ -37,6 +37,7 @@
   3. 点击「图标包」选择 **Notion Icons**，按需微调后保存。
   4. 在「我的图标」中选中新生成的主题并点击「应用」。
   > Theme Park 会将图标包编译为系统主题，桌面、抽屉、设置与最近任务均可生效。更新图标包后，请在 Theme Park 中重新生成并应用一次。
+  > **关于日历日期**：Theme Park 仅支持静态图标，不会解析第三方图标包的动态日历标签，因此本图标包默认为日历提供**无日期**的玻璃图标（避免停留在固定错误日期）。若希望在三星桌面显示实时日期，可在 Theme Park 编辑该图标主题时点击「日历」› **重置**（仅将日历恢复为系统默认动态图标），或使用 Lawnchair / Nova / Niagara / Smart Launcher 体验完整的玻璃动态日历。
 - **OPPO ColorOS / 一加 OxygenOS / 真我 Realme UI**：长按桌面空白处 › 图标（或设置 › 壁纸与个性化 › 图标）› 自定义 / 第三方图标包 › 选择 **Notion Icons** › 应用。（若部分区域版本限制选择第三方 APK 图标包，可搭配 Lawnchair / Nova / Smart Launcher 使用。）
 - **Nothing OS**：长按桌面（或设置）› 自定义 › 图标包 › 若列表显示 **Notion Icons** 可直接应用；否则建议使用第三方启动器。
 - **华硕 ZenUI / POCO Launcher / Motorola（部分支持版本）**：桌面设置 › 图标包 › 选择 **Notion Icons**。
@@ -105,15 +106,15 @@ python tools\build_apk.py --flavor public   # 输出到 dist\
 
 **Notion Glass Icons** is a cross-platform Android icon pack featuring Notion-style hand-drawn white line glyphs on a dark liquid-glass tile. It covers system apps across major Android OEMs (One UI, ColorOS / OxygenOS / Realme UI, HyperOS / MIUI, HarmonyOS / EMUI / MagicOS, OriginOS / FuntouchOS, Nothing OS, Pixel / AOSP / LineageOS, ZenUI, Motorola, Sony Xperia, Flyme, etc.) alongside global & Chinese apps, FOSS projects and power-user tools, and supports all major launchers and icon-pack protocols.
 
-- **21,913** unique app icons covering **64,250** app components (activities)
-- Dynamic calendar support (**282** calendar components automatically display days 1–31 on launchers that support dynamic calendars such as Lawnchair, Nova, Niagara, Smart Launcher, Apex and ADW, with a static fallback everywhere else)
+- **20,691** unique app icons covering **64,250** app components (activities)
+- Dynamic calendar support (**282** calendar components automatically display days 1–31 on launchers that support dynamic calendars such as Lawnchair, Nova, Niagara, Smart Launcher, Apex and ADW; static theme engines such as Theme Park fall back to a clean dateless calendar icon rather than a frozen wrong date)
 - Line glyphs derived from [Lawnicons](https://github.com/LawnchairLauncher/lawnicons), [Arcticons](https://github.com/Arcticons-Team/Arcticons) and other open-source icon sets, plus original glyphs drawn for this project (full attribution and licenses in [NOTICE](NOTICE))
 - Unthemed apps receive the glass tile with a scaled-down original icon to keep the home screen visually unified
 - Requires Android 8.0 or later
 
 ### Download
 
-Get the latest `NotionGlassIcons-v1.0.8-public.apk` from [Releases](../../releases/latest) and install it.
+Get the latest `NotionGlassIcons-v1.0.9-public.apk` from [Releases](../../releases/latest) and install it.
 
 ### Apply the icon pack
 
@@ -125,6 +126,7 @@ Get the latest `NotionGlassIcons-v1.0.8-public.apk` from [Releases](../../releas
   3. Tap **Iconpack**, choose **Notion Icons**, adjust if desired, and save.
   4. Select the new theme under **My icons** and tap **Apply**.
   > Theme Park compiles the pack into a system theme covering the home screen, app drawer, Settings and Recents. After updating the pack, rebuild and re-apply the theme in Theme Park.
+  > **Calendar date note**: Theme Park compiles static icons and does not evaluate `<calendar>` dynamic-date tags, so calendar apps use a clean **dateless** glass icon by default (never a frozen wrong date). To keep One UI's stock live date on Samsung Home, tap **Calendar › Reset** inside Theme Park's icon editor, or use Lawnchair / Nova / Niagara / Smart Launcher for live glass 1–31 calendar icons.
 - **OPPO ColorOS / OnePlus OxygenOS / Realme UI**: Long-press the home screen › Icons (or Settings › Wallpapers & style › Icons) › Custom / Third-party icon packs › **Notion Icons** › Apply. (If a regional ROM restricts third-party APK pickers, use Lawnchair, Nova or Smart Launcher.)
 - **Nothing OS**: Long-press the home screen (or Settings) › Customisation › Icon pack › select **Notion Icons** if listed under third-party packs, or use a third-party launcher.
 - **ASUS ZenUI / POCO Launcher / Motorola (supported versions)**: Home settings / Preferences › Icon pack › **Notion Icons**.
