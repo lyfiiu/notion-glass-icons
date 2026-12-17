@@ -25,7 +25,7 @@
 
 ### 下载
 
-在 [Releases](../../releases/latest) 页面下载最新的 `NotionGlassIcons-v1.0.9-public.apk` 并安装。
+在 [Releases](../../releases/latest) 页面下载最新的 `NotionGlassIcons-v1.0.10-public.apk` 并安装。
 
 ### 应用图标包
 
@@ -114,7 +114,7 @@ python tools\build_apk.py --flavor public   # 输出到 dist\
 
 ### Download
 
-Get the latest `NotionGlassIcons-v1.0.9-public.apk` from [Releases](../../releases/latest) and install it.
+Get the latest `NotionGlassIcons-v1.0.10-public.apk` from [Releases](../../releases/latest) and install it.
 
 ### Apply the icon pack
 

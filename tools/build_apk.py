@@ -42,7 +42,7 @@ ANDROID_JAR = ROOT / ".sdk" / "android.jar"
 KEYSTORE = ROOT / ".sdk" / "release.keystore"
 DIST = ROOT / "dist"
 PKG = "com.liyifu.notionicons"
-VERSION = 9
+VERSION = 10
 APP_NAME = "Notion Icons"
 THEME_INFO = "Notion Glass Icons"
 # extra strings that must never appear in the public APK (device serials etc.), one per line;

@@ -1,5 +1,9 @@
 # Changelog / 更新日志
 
+## v1.0.10 (2026-12-18)
+
+- **Kazumi 风格二次元人物与可罗达重绘 / Kazumi-style redesign of Kuroda42 & anime character icons**：参考 Lawnicons 中 `kazumi` 的清爽手绘比例与层次刘海，全面重绘 **可罗达（`gogh`）** 及 **7 枚二次元人物图标**（`anich`、`laqoo`、`picacg_girl`、`ppcat`、`shidai_lib`、`xiyu`、`qq_comic_cn`）。全部采用精简纯矢量贝塞尔描边路径（12–22 条干净路径，圆润线条，为眼睛与发丝保留充足呼吸空间），在桌面小尺寸下依然清晰可爱、与全套图标风格高度统一 / Redesigned **Kuroda42 (`gogh`)** and **7 anime character icons** (`anich`, `laqoo`, `picacg_girl`, `ppcat`, `shidai_lib`, `xiyu`, `qq_comic_cn`) in a cohesive Kazumi-inspired chibi line-art style with layered pointed bangs, expressive eyes, and clean pure-vector Bézier strokes (12–22 uncluttered paths per icon) tuned for crisp legibility at phone home-screen size (`20,691` unique icons, `64,250` components, `282` dynamic calendars, `113.94 MB`)
+
 ## v1.0.9 (2026-12-17)
 
 - **修复包名首条匹配劫持与图标回归 / Fixed package first-match hijacks & icon regressions**：同包名组件统一优先归并为 Lawnicons 主图标，并在 `appfilter.xml` / `theme_resources.xml` / `appmap.xml` 中按规范主图标优先排序（次级别名与 `ReactivateActivity` 排后），修复 Samsung Theme Park 下微信、QQ、SD Maid、网易云音乐、Spotify、YouTube、X、Telegram、小红书等上千款应用被次级细线图标覆盖的问题；同时精简 1,224 枚冗余重复图标，APK 缩减 6.6 MB（113.93 MB，**20,691** 图标 / **64,250** 组件，零组件损失）/ Enforced package-level Lawnicons priority and canonical-first per-package ordering across `appfilter.xml`, `theme_resources.xml` and `appmap.xml`, fixing Samsung Theme Park first-match hijacks on WeChat, QQ, SD Maid, NetEase Cloud Music, Spotify, YouTube, X, Telegram, Xiaohongshu and 1,000+ other apps; removed 1,224 redundant duplicate drawables while keeping all **64,250** components, shrinking the public APK by 6.6 MB to 113.93 MB (**20,691** unique icons)

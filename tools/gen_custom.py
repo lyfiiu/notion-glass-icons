@@ -1,4 +1,4 @@
-﻿"""Generate custom glyph SVGs (192x192, Lawnicons stroke style) into custom/."""
+"""Generate custom glyph SVGs (192x192, Lawnicons stroke style) into custom/."""
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "custom"
@@ -412,11 +412,25 @@ I.update({
     ],
     # 腾讯动漫: bold minimal chibi head in tilted beret cap + dot eyes + smile (sw=12)
     "qq_comic_cn": [
-        P("M38 78 C40 40 76 22 114 28 C140 32 154 50 148 70 L40 84 Z", 12),
-        D(76, 52, 6),
-        P("M44 84 C32 118 46 162 96 162 C146 162 162 118 148 76", 12),
-        D(76, 114, 8), D(118, 114, 8),
-        P("M86 138 Q97 148 108 138", 12),
+        # Adorable tilted beret + little top stem + clean inner headband curve
+        P("M38 66 C34 38 66 24 104 28 C142 32 168 54 156 76 C132 62 84 56 38 66 Z", 9.2),
+        P("M112 28 L118 18", 9.2),
+        P("M44 74 C78 64 120 68 148 82", 9.0),
+        # Clean outer wavy bob + peeking right ear (zero interior split clutter)
+        P("M42 74 C28 96 24 134 34 162 C44 158 50 148 52 134", 9.2),
+        P("M148 82 C158 106 164 140 156 164 C146 160 140 148 138 134", 9.2),
+        P("M144 104 C156 102 158 116 146 122", 9.0),
+        # 3-tuft clean parted wispy bangs ending cleanly ABOVE eyes
+        P("M48 98 C56 88 64 78 72 72 C72 86 80 96 92 100 C94 88 98 78 102 72 C108 86 122 96 140 98", 9.0),
+        # Soft chibi chin
+        P("M50 124 C58 146 74 156 96 156 C118 156 134 146 142 124", 9.2),
+        # Big bright wide-set anime eyes
+        P("M58 112 C64 102 78 102 84 110", 9.0), E(71, 121, 9, 11.5, 8.8),
+        P("M108 110 C114 102 128 102 134 112", 9.0), E(121, 121, 9, 11.5, 8.8),
+        # Cute gentle smile + crisp Peter-Pan collar
+        P("M87 139 Q96 145 105 139", 8.5),
+        P("M78 156 L66 170 L96 162 L126 170 L114 156", 9.0),
+        P("M56 172 L68 164 M136 172 L124 164", 9.0),
     ],
 })
 
