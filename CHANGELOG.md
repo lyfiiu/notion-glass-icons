@@ -1,5 +1,12 @@
 # Changelog / 更新日志
 
+## v1.1.1 (2026-12-18)
+
+Hotfix release verified on real Samsung One UI hardware. 实机验证热修复版本。
+
+- **修复配套应用启动闪退 / Fixed companion app launch crash**：修复 `IconRequestView` / `IconBrowserView` 构造函数字段初始化顺序导致的空指针异常（`Context.getPackageManager()` NPE），并为第三方应用图标/标签加载与异步界面回调补充安全保护 / Fixed startup `NullPointerException` caused by field-initializer order in `IconRequestView` & `IconBrowserView`, and hardened third-party app icon/label loading plus async Activity lifecycle guards
+- **修复「形状」页卡片折叠显示异常 / Fixed Shape tab card layout collapse**：修复方圆与圆形双卡在 `ScrollView` 内高度折叠为 1px 的布局问题，同时微调「申请」页底部提示文案与 Android 15+ 系统栏深色适配 / Fixed side-by-side Squircle & Circle option cards collapsing to 1px height inside `ScrollView`, polished Request bottom-bar copy, and tightened Android 15+ system-bar dark appearance
+
 ## v1.1.0 (2026-12-18)
 
 - **全新内置液态玻璃配套应用（中英双语）/ New Built-in Dark Liquid Glass Companion App (CN / EN)**:

@@ -118,10 +118,11 @@ public final class ShapeView implements AppHost.TabPage {
         cardSquircle = buildShapeOptionCard(AppPrefs.SHAPE_SQUIRCLE);
         cardCircle = buildShapeOptionCard(AppPrefs.SHAPE_CIRCLE);
 
-        cardsRow.addView(cardSquircle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        cardsRow.addView(cardSquircle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         cardsRow.addView(UiKit.makeHorizontalSpacer(ctx, 10));
-        cardsRow.addView(cardCircle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-        content.addView(cardsRow);
+        cardsRow.addView(cardCircle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        content.addView(cardsRow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         content.addView(UiKit.makeVerticalSpacer(ctx, 16));
 
         // Apply / Switch action card
@@ -336,6 +337,7 @@ public final class ShapeView implements AppHost.TabPage {
             @Override
             public void onResult(UpdateChecker.ReleaseInfo release) {
                 fetchingRelease = false;
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 UpdateChecker.AssetInfo asset = release.getAssetForShape(targetShape);
                 if (asset == null) {
                     statusNote = Strings.updateErrNoAsset();
@@ -349,6 +351,7 @@ public final class ShapeView implements AppHost.TabPage {
             @Override
             public void onError(boolean rateLimited, String detail) {
                 fetchingRelease = false;
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 statusNote = rateLimited ? Strings.updateErrRateLimit() : Strings.updateErrOffline();
                 updateSelectionUi();
             }
@@ -366,6 +369,7 @@ public final class ShapeView implements AppHost.TabPage {
                 new UpdateChecker.DownloadCallback() {
                     @Override
                     public void onProgress(long downloaded, long total) {
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         dlBytes = downloaded;
                         if (total > 0) dlTotal = total;
                         renderDownloadProgress();
@@ -375,6 +379,7 @@ public final class ShapeView implements AppHost.TabPage {
                     public void onSuccess(File apkFile) {
                         activeDownload = null;
                         downloading = false;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         statusNote = Strings.updateInstalling();
                         updateSelectionUi();
                         host.installDownloadedApk(apkFile);
@@ -384,6 +389,7 @@ public final class ShapeView implements AppHost.TabPage {
                     public void onCancelled() {
                         activeDownload = null;
                         downloading = false;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         statusNote = Strings.updateCancelled();
                         updateSelectionUi();
                     }
@@ -392,6 +398,7 @@ public final class ShapeView implements AppHost.TabPage {
                     public void onError(String message) {
                         activeDownload = null;
                         downloading = false;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         statusNote = Strings.updateDownloadFailed(message);
                         updateSelectionUi();
                     }

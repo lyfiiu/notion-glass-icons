@@ -527,6 +527,7 @@ public final class HomeView implements AppHost.TabPage {
         host.getUpdateChecker().checkLatestAsync(new UpdateChecker.CheckCallback() {
             @Override
             public void onResult(UpdateChecker.ReleaseInfo release) {
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 lastRelease = release;
                 updateState = release.isNewerThanCurrent() ? STATE_AVAILABLE : STATE_UP_TO_DATE;
                 renderUpdateState();
@@ -534,6 +535,7 @@ public final class HomeView implements AppHost.TabPage {
 
             @Override
             public void onError(boolean rateLimited, String detail) {
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 updateState = rateLimited ? STATE_ERROR_RATE : STATE_ERROR_OFFLINE;
                 renderUpdateState();
             }
@@ -556,6 +558,7 @@ public final class HomeView implements AppHost.TabPage {
                 new UpdateChecker.DownloadCallback() {
                     @Override
                     public void onProgress(long downloaded, long total) {
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         dlBytes = downloaded;
                         if (total > 0) dlTotal = total;
                         renderDownloadProgress();
@@ -564,6 +567,7 @@ public final class HomeView implements AppHost.TabPage {
                     @Override
                     public void onSuccess(File apkFile) {
                         activeDownload = null;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         updateState = STATE_AVAILABLE;
                         renderUpdateState();
                         updDetail.setText(Strings.updateInstalling());
@@ -573,6 +577,7 @@ public final class HomeView implements AppHost.TabPage {
                     @Override
                     public void onCancelled() {
                         activeDownload = null;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         updateState = STATE_AVAILABLE;
                         renderUpdateState();
                         updDetail.setText(Strings.updateCancelled());
@@ -581,6 +586,7 @@ public final class HomeView implements AppHost.TabPage {
                     @Override
                     public void onError(String message) {
                         activeDownload = null;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         lastDownloadErr = message;
                         updateState = STATE_DOWNLOAD_ERR;
                         renderUpdateState();

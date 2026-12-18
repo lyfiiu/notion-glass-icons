@@ -303,6 +303,7 @@ public final class PackIndex {
         Intent query = new Intent(Intent.ACTION_MAIN);
         query.addCategory(Intent.CATEGORY_LAUNCHER);
         List<ResolveInfo> resolved = pm.queryIntentActivities(query, 0);
+        if (resolved == null) resolved = Collections.emptyList();
 
         List<InstalledApp> list = new ArrayList<InstalledApp>(resolved.size());
         Set<String> seenComp = new HashSet<String>();
@@ -320,7 +321,11 @@ public final class PackIndex {
             if (!seenComp.add(comp)) continue;
 
             instPkgs.add(pkg);
-            CharSequence rawLabel = ri.loadLabel(pm);
+            CharSequence rawLabel = null;
+            try {
+                rawLabel = ri.loadLabel(pm);
+            } catch (Throwable ignored) {
+            }
             String label = (rawLabel != null && rawLabel.length() > 0) ? rawLabel.toString().trim() : pkg;
 
             boolean isSelf = selfPkg.equals(pkg);

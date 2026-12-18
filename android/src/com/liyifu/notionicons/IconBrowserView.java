@@ -73,7 +73,7 @@ public final class IconBrowserView implements AppHost.TabPage {
     private TextView emptyText;
     private TextView btnClearFilter;
 
-    private final IconGridAdapter adapter = new IconGridAdapter();
+    private final IconGridAdapter adapter;
     private List<PackIndex.IconEntry> allIcons = Collections.emptyList();
     private List<PackIndex.IconEntry> filteredIcons = Collections.emptyList();
     private Set<String> installedDrawables = Collections.emptySet();
@@ -99,6 +99,7 @@ public final class IconBrowserView implements AppHost.TabPage {
         this.host = host;
         this.ctx = host.getActivity();
         this.previewShape = host.getPreviewShape();
+        this.adapter = new IconGridAdapter();
         this.root = buildUi();
         refreshStrings();
         loadData();
@@ -304,6 +305,7 @@ public final class IconBrowserView implements AppHost.TabPage {
         host.getPackIndex().loadIconsAsync(new PackIndex.IconsReadyListener() {
             @Override
             public void onIconsReady(List<PackIndex.IconEntry> icons) {
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 allIcons = icons;
                 totalCount = icons.size();
                 int feat = 0;
@@ -326,6 +328,7 @@ public final class IconBrowserView implements AppHost.TabPage {
         host.getPackIndex().loadInstalledAppsAsync(false, new PackIndex.InstalledReadyListener() {
             @Override
             public void onInstalledReady(List<PackIndex.InstalledApp> apps, Set<String> drawables) {
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 installedDrawables = drawables;
                 installedCount = drawables.size();
                 updateChipsUi();
@@ -399,6 +402,7 @@ public final class IconBrowserView implements AppHost.TabPage {
                     @Override
                     public void run() {
                         if (filterSeq.get() != seq) return;
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                         filteredIcons = finalRes;
                         adapter.notifyDataSetChanged();
                         countLine.setText(Strings.iconsCountLine(finalRes.size()));

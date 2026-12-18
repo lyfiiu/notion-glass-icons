@@ -92,6 +92,14 @@ public class MainActivity extends Activity implements AppHost {
         setContentView(rootLayout);
         rootLayout.requestApplyInsets();
         applySystemBarAppearance();
+        rootLayout.post(new Runnable() {
+            @Override
+            public void run() {
+                if (!isFinishing() && !isDestroyed()) {
+                    applySystemBarAppearance();
+                }
+            }
+        });
 
         homeView = new HomeView(this);
         iconBrowserView = new IconBrowserView(this);

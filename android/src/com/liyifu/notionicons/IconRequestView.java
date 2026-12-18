@@ -80,7 +80,7 @@ public final class IconRequestView implements AppHost.TabPage {
     private TextView btnZip;
     private TextView btnCopy;
 
-    private final AppListAdapter adapter = new AppListAdapter();
+    private final AppListAdapter adapter;
     private List<PackIndex.InstalledApp> allApps = Collections.emptyList();
     private List<PackIndex.InstalledApp> visibleApps = Collections.emptyList();
     private final LinkedHashSet<String> selectedComponents = new LinkedHashSet<String>();
@@ -94,6 +94,7 @@ public final class IconRequestView implements AppHost.TabPage {
     public IconRequestView(AppHost host) {
         this.host = host;
         this.ctx = host.getActivity();
+        this.adapter = new AppListAdapter(ctx.getPackageManager());
         this.root = buildUi();
         refreshStrings();
         scanApps(false);
@@ -378,6 +379,7 @@ public final class IconRequestView implements AppHost.TabPage {
         host.getPackIndex().loadInstalledAppsAsync(force, new PackIndex.InstalledReadyListener() {
             @Override
             public void onInstalledReady(List<PackIndex.InstalledApp> apps, Set<String> installedDrawables) {
+                if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
                 allApps = apps;
                 int unthemed = 0;
                 Set<String> validSet = new HashSet<String>(apps.size());
@@ -696,7 +698,11 @@ public final class IconRequestView implements AppHost.TabPage {
     }
 
     private final class AppListAdapter extends BaseAdapter {
-        private final PackageManager pm = ctx.getPackageManager();
+        private final PackageManager pm;
+
+        AppListAdapter(PackageManager pm) {
+            this.pm = pm;
+        }
 
         @Override public int getCount() { return visibleApps.size(); }
         @Override public Object getItem(int position) { return visibleApps.get(position); }

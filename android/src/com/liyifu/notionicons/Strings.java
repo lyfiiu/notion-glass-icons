@@ -273,8 +273,8 @@ public final class Strings {
         return t("已选 " + count + " 个应用", count + " selected");
     }
     public static String reqSelectHint() {
-        return t("勾选下方应用以自动提取包名、Activity 与原图标",
-                "Select apps to extract package, activity & original icons");
+        return t("勾选上方应用以自动提取包名、Activity 与原图标",
+                "Select apps above to extract package, activity & original icons");
     }
     public static String reqBtnGithub() { return t("GitHub 提交", "GitHub Issue"); }
     public static String reqBtnZip() { return t("导出 ZIP", "Export ZIP"); }

@@ -336,7 +336,12 @@ public final class IconBitmapEngine {
             @Override
             public void run() {
                 if (!tag.equals(target.getTag())) return;
-                final Bitmap bmp = renderDrawableToBitmap(ri.loadIcon(pm), APP_LIST_ICON_SIZE, true);
+                Bitmap loaded = null;
+                try {
+                    loaded = renderDrawableToBitmap(ri.loadIcon(pm), APP_LIST_ICON_SIZE, true);
+                } catch (Throwable ignored) {
+                }
+                final Bitmap bmp = loaded;
                 if (bmp != null) {
                     appIconCache.put(cacheKey, bmp);
                 }

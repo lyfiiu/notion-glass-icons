@@ -35,8 +35,8 @@
 
 在 [Releases](../../releases/latest) 页面按需选择背景形状并下载安装（两者包名相同，可直接覆盖切换，也可在应用内「形状」页一键下载切换）：
 
-- **方圆液态玻璃（默认 / Squircle）**：`NotionGlassIcons-v1.1.0-public.apk`
-- **圆形液态玻璃（Circle）**：`NotionGlassIcons-v1.1.0-circle-public.apk`
+- **方圆液态玻璃（默认 / Squircle）**：`NotionGlassIcons-v1.1.1-public.apk`
+- **圆形液态玻璃（Circle）**：`NotionGlassIcons-v1.1.1-circle-public.apk`
 
 ### 应用内功能
 
@@ -140,8 +140,8 @@ python tools\build_apk.py --flavor public --shape both   # 输出方圆与圆形
 
 Choose your preferred tile shape on [Releases](../../releases/latest) (both share the same package name and can be installed over each other, or switched directly inside the app's **Shape** tab):
 
-- **Squircle Liquid Glass (Default)**: `NotionGlassIcons-v1.1.0-public.apk`
-- **Circle Liquid Glass**: `NotionGlassIcons-v1.1.0-circle-public.apk`
+- **Squircle Liquid Glass (Default)**: `NotionGlassIcons-v1.1.1-public.apk`
+- **Circle Liquid Glass**: `NotionGlassIcons-v1.1.1-circle-public.apk`
 
 ### Companion App Features
 
