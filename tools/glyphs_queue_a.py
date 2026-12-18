@@ -64,23 +64,34 @@ I = {
                 P("M72 80 V98", 20), P("M108 80 V98", 20)],
     # 7 QQ空间: five-point star with a bold Z inside
     "qzone": [P(star(96, 98, 80, 44)), P("M64 80 H128 L68 118 H124")],
-    # 8 最右: smiling octopus with sleepy slanted eyes
-    "zuiyou": [P("M58 136 C32 120 26 86 40 60 C56 32 98 22 128 36 C158 50 170 88 158 120"),
-               P("M58 136 C60 152 72 164 86 158 M84 144 C90 160 108 168 118 156 "
-                 "M112 140 C122 156 144 158 152 146 M134 132 C150 142 168 136 166 122 C164 120 162 120 158 120"),
-               P("M64 96 L84 80 M104 84 L124 66", 10), P("M88 120 Q108 128 124 110", 10)],
-    # 9 皮皮虾: blob face with > < eyes and a big smile
-    "pipixia": [C(68, 74, 24), C(124, 64, 24),
-                P("M50 90 C44 112 42 140 40 166 C72 164 122 160 148 140 C166 124 162 100 146 82"),
-                P("M60 64 L76 74 L60 84", 10), P("M132 54 L116 64 L132 74", 10),
-                P("M84 116 Q104 134 124 112")],
+    # 8 最右: plump tilted smiling octopus with mischievous slanted eyes & 4 clean curled tentacles
+    "zuiyou": [
+        P("M56 128 C28 112 24 72 44 46 C66 20 110 18 138 38 C164 58 168 96 148 122", 9.8),
+        P("M56 128 C48 148 62 162 76 152 C80 166 100 170 110 154 C122 166 142 160 144 144 C156 146 168 134 158 122 C154 118 150 120 148 122", 9.6),
+        P("M58 88 L86 70 M104 70 L132 52", 10.0),
+        P("M78 112 C94 128 118 118 130 98", 9.6),
+        P("M126 94 L136 102", 8.2),
+    ],
+    # 9 皮皮虾: jauntily tilted Pipixia blob with twin big rounded eye-bumps, crisp > < eyes & cheeky grin
+    "pipixia": [
+        C(66, 68, 25, 9.6), C(122, 56, 25, 9.6),
+        P("M44 80 C34 106 30 134 32 156 C34 166 44 168 62 164 L138 148 C158 142 166 124 160 98 C156 84 150 74 144 68", 9.8),
+        P("M56 58 L76 68 L56 78", 9.2), P("M132 46 L112 56 L132 66", 9.2),
+        P("M82 114 C90 136 114 134 122 108", 9.4),
+    ],
     # 10 知乎日报: open ring
     "zhihu_daily": [P("M112 38 A60 60 0 1 0 154 78")],
-    # 11 苏宁易购: Suning lion head with scalloped mane
-    "suning": [P(scallop(96, 98, 64, 9, 1.3)), C(96, 104, 36),
-               P("M70 82 L62 66 L80 72 M122 82 L130 66 L112 72", 10),
-               D(82, 98, 7), D(110, 98, 7), P("M88 112 H104 L96 120 Z", 8),
-               P("M96 120 V126 M82 124 Q88 132 96 126 Q104 132 110 124", 8)],
+    # 11 苏宁易购: adorable Suning Xiao Shizi lion with lush fluffy cloud mane & generous bright face
+    "suning": [
+        # Lush organic 8-lobe fluffy lion mane
+        P("M96 22 C112 20 124 28 128 38 C144 36 158 48 156 64 C168 74 172 94 162 110 C168 128 158 148 140 152 C132 166 110 172 96 164 C82 172 60 166 52 152 C34 148 24 128 30 110 C20 94 24 74 36 64 C34 48 48 36 64 38 C68 28 80 20 96 22 Z", 9.6),
+        # Generous expressive lion face + peeking rounded ears
+        P("M58 72 C52 54 66 44 78 56 Q96 50 114 56 C126 44 140 54 134 72 C146 86 146 114 134 130 C122 144 110 148 96 148 C82 148 70 144 58 130 C46 114 46 86 58 72 Z", 9.2),
+        # Bright wide-set happy eyes + cute button nose & ω smile
+        E(76, 94, 6.5, 8.5, 8.6), E(116, 94, 6.5, 8.5, 8.6),
+        D(96, 112, 5.2),
+        P("M80 126 Q88 134 96 126 Q104 134 112 126", 8.6),
+    ],
     # 12 当当: the two rounded 当 marks (three dots over a reversed C with a bar)
     "dangdang": [D(40, 56, 8), P("M64 42 V64"), D(86, 56, 8),
                  P("M34 80 H60 A32 32 0 0 1 60 144 H34"), P("M24 112 H68"),
@@ -94,13 +105,20 @@ I = {
     # 14 点淘: TV-like rounded "C" with two antennae and a play triangle
     "diantao": [P("M154 76 V64 Q154 44 134 44 H58 Q38 44 38 64 V136 Q38 156 58 156 H134 Q154 156 154 136 V124"),
                 P("M72 44 L60 24 M120 44 L132 24"), P("M84 76 L120 100 L84 124 Z", 10)],
-    # 15 京东到家 / 京东秒送: JD dog Joy, winking, mouth open
-    "jd_miaosong": [P("M58 64 C70 50 82 46 96 46 C110 46 122 50 134 64 C146 80 148 104 140 124 "
-                       "C132 144 116 154 96 154 C76 154 60 144 52 124 C44 104 46 80 58 64 Z"),
-                     P("M60 62 C40 60 24 80 28 112 C30 128 38 138 48 132 C54 128 54 116 52 106"),
-                     P("M132 62 C152 60 168 80 164 112 C162 128 154 138 144 132 C138 128 138 116 140 106"),
-                     D(78, 90, 7), P("M106 92 Q114 82 122 92", 10), D(96, 106, 8),
-                     P("M72 118 Q96 148 120 118 Z", 10), P("M88 132 Q96 124 104 132", 8)],
+    # 15 京东到家 / 京东秒送: adorable winking JD Puppy Joy with wide floppy ears & spacious joyful open grin
+    "jd_miaosong": [
+        # Wide smooth joyful puppy head
+        P("M96 40 C128 40 146 64 146 98 C146 134 126 158 96 158 C66 158 46 134 46 98 C46 64 64 40 96 40 Z", 9.6),
+        # Big joyful flaring floppy ears
+        P("M52 64 C30 62 18 82 22 108 C24 124 34 130 44 122", 9.4),
+        P("M140 64 C162 62 174 82 170 108 C168 124 158 130 148 122", 9.4),
+        # Bright oval left eye + playful happy winking right eye
+        E(74, 86, 6.5, 8.5, 8.8),
+        P("M108 88 Q118 76 128 88", 9.0),
+        # Cute rounded puppy nose + airy joyful open smile
+        E(96, 104, 7, 4.8, 8.0),
+        P("M72 120 Q96 146 120 120 Q96 124 72 120 Z", 8.8),
+    ],
     # 16 叮咚买菜: round red radish face with two leaves forming a heart
     "dingdong_maicai": [P("M96 70 C130 70 156 92 156 120 C156 148 128 166 96 166 C64 166 36 148 36 120 "
                           "C36 92 62 70 96 70 Z"),
@@ -109,41 +127,77 @@ I = {
     # 17 朴朴超市: the character 朴
     "pupu_market": [P("M28 70 H96 M62 26 V168 M62 76 C54 108 42 130 24 146 M66 94 L90 114"),
                     P("M126 26 V168 M130 80 C146 88 158 98 166 110")],
-    # 18 美团买菜 -> 小象超市 (com.meituan.retail.v.android): green elephant mascot head
-    "xiaoxiang_market": [P("M62 56 C50 36 22 40 22 70 C22 96 40 112 60 108"),
-                         P("M130 56 C142 36 170 40 170 70 C170 96 152 112 132 108"),
-                         P("M60 108 C54 80 70 46 96 46 C122 46 138 80 132 108 C128 122 116 126 110 132 "
-                           "V150 C110 162 122 166 130 158"),
-                         P("M82 132 C76 126 66 122 60 108"), D(80, 88, 7), D(112, 88, 7)],
+    # 18 小象超市 (com.meituan.retail.v.android): adorable plump baby elephant with big fan ears, hair tuft & open curled trunk
+    "xiaoxiang_market": [
+        # Big plush rounded baby-elephant fan ears
+        P("M58 58 C42 32 18 44 20 78 C22 108 38 122 56 116", 9.6),
+        P("M134 58 C150 32 174 44 172 78 C170 108 154 122 136 116", 9.6),
+        # Cute top tuft + plump smooth head + bold joyful upward-curling trunk
+        P("M96 46 C94 34 104 28 110 34", 8.6),
+        P("M56 116 C50 86 64 46 96 46 C128 46 142 86 136 116 C132 132 120 140 108 142", 9.6),
+        P("M56 116 C60 134 72 144 86 146 C86 164 108 172 126 164 C140 158 146 144 136 134", 9.6),
+        # Bright wide-set happy eyes + sweet little smile cleanly above trunk
+        E(78, 90, 6.5, 9, 8.8), E(114, 90, 6.5, 9, 8.8),
+        P("M86 116 Q96 123 106 116", 8.4),
+    ],
     # 19 淘宝联盟: infinity sign drawn as a chain of dots
     "taobao_union": ['<path stroke="#000" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 23" '
                      'd="M96 96 C118 62 168 58 168 96 C168 134 118 130 96 96 C74 62 24 58 24 96 C24 134 74 130 96 96"/>'],
-    # 20 喜茶: HEYTEA bowl-cut profile sipping from a /-tilted cup
-    "heytea": [P("M100 48 C112 24 146 22 164 44 C178 62 174 96 144 114"),
-               P("M100 48 L130 74 C144 68 152 82 140 92 L134 92 L144 114", 10),
-               P("M100 48 C94 58 88 64 80 70 Q76 74 84 80 L98 92 L82 96 C82 110 92 120 108 122 L106 158"),
-               P("M104 66 Q112 72 120 70", 10),
-               P("M144 114 C138 126 140 142 144 158"),
-               P("M48 76 L70 94 L46 124 Q42 128 36 124 L24 114 Q20 110 24 106 Z", 10),
-               P("M52 118 L78 152")],
-    # 21 霸王茶姬: opera lady with pompom headdress
-    "chagee": [C(96, 30, 12), C(64, 40, 12), C(128, 40, 12), C(42, 64, 11), C(150, 64, 11),
-               P("M54 82 Q96 60 138 82", 10),
-               P("M64 90 C62 126 76 154 96 156 C116 154 130 126 128 90"),
-               P("M74 112 Q82 120 90 112 M102 112 Q110 120 118 112", 8), P("M90 136 H102", 10),
-               P("M54 86 C42 114 48 146 30 168 M138 86 C150 114 144 146 162 168")],
+    # 20 喜茶: crisp iconic HEYTEA bowl-cut side-profile boy sipping from tilted cheese-tea cup
+    "heytea": [
+        # Full round bowl-cut hair dome + smooth diagonal brow hairline & neat ear
+        P("M78 48 C96 18 144 18 164 46 C178 68 174 108 144 126", 9.8),
+        P("M78 48 C98 62 114 72 128 80 C140 76 148 90 138 100 L144 126", 9.4),
+        # Iconic cute rounded left-facing profile: smooth brow, cute upturned nose, lips sipping rim, plump chin & neck
+        P("M78 48 C74 60 70 70 62 78 C58 82 60 88 68 90 C76 92 78 98 76 106 C76 120 88 130 106 130 L108 168", 9.8),
+        # Back of neck curving cleanly down to shoulder
+        P("M144 126 C138 140 140 154 144 168", 9.8),
+        # Calm happy curved sipping eye
+        P("M90 78 Q100 86 110 80", 9.2),
+        # Sleek 45-degree tilted cheese-tea cup pressed right to his lips + arm cradling cup
+        P("M46 76 L72 98 L40 142 Q34 148 26 142 L18 134 Q12 128 18 120 Z", 9.6),
+        P("M52 132 L78 168", 9.6),
+    ],
+    # 21 霸王茶姬: refined airy CHAGEE Peking Opera lady with 5-pompom headdress & graceful upturned phoenix eyes
+    "chagee": [
+        # Symmetrical spaced 5-pompom crown headdress arch (airy at 72px!)
+        C(96, 26, 10.5, 8.6), C(62, 38, 10.5, 8.6), C(130, 38, 10.5, 8.6),
+        C(38, 64, 10, 8.6), C(154, 64, 10, 8.6),
+        # Graceful headdress brow arch + curled temple waves & flowing silk ribbons
+        P("M52 80 C68 60 124 60 140 80", 9.2),
+        P("M52 80 C40 94 42 112 50 120 C42 138 36 156 26 170", 9.2),
+        P("M140 80 C152 94 150 112 142 120 C150 138 156 156 166 170", 9.2),
+        # Refined tapered opera face & chin
+        P("M56 90 C56 128 74 154 96 156 C118 154 136 128 136 90", 9.4),
+        # Graceful arched upturned phoenix eyes (generous forehead & cheek breathing room!)
+        P("M64 112 C72 100 84 100 90 111", 9.0),
+        P("M102 111 C108 100 120 100 128 112", 9.0),
+        # Delicate cherry lips + sleek high-neck collar curve
+        P("M88 136 Q96 142 104 136", 8.8),
+        P("M54 170 C70 160 122 160 138 170", 9.2),
+    ],
     # 22 海底捞: italic "Hi" inside an open ring
     "haidilao_cn": [P("M52 148 A66 66 0 1 1 76 160"),
                     K(-14, P("M70 64 V136 M70 100 H112 M112 64 V136 M138 98 V136"), D(138, 72, 8))],
     # 23 曹操出行: outlined block "C"
     "caocao": [P("M152 32 H74 Q34 32 34 72 V120 Q34 160 74 160 H152 V130 H82 Q64 130 64 112 V80 "
                  "Q64 62 82 62 H152 Z")],
-    # 24 花小猪打车: side-view piglet riding on two wheels
-    "huaxiaozhu": [P("M46 98 C46 74 72 58 104 58 C136 58 160 74 160 98 C160 112 156 122 148 128 "
-                     "A18 18 0 0 0 116 132 H86 A18 18 0 0 0 54 128 C50 122 46 110 46 98 Z"),
-                   E(34, 100, 10, 16, 10), C(70, 142, 10, 10), C(132, 142, 10, 10),
-                   P("M80 64 L72 42 L98 58", 10), D(68, 88, 6),
-                   P("M160 92 C172 88 174 74 166 72 C158 72 158 82 170 84", 8)],
+    # 24 花小猪打车: plump joyful piggy-car zooming left with perky ear, round snout, happy eye, curly tail & crisp wheels
+    "huaxiaozhu": [
+        # Plump joyful piggy-car body
+        P("M44 104 C42 70 70 46 106 46 C140 46 164 68 164 100 C164 118 156 130 144 134 M114 138 H84 M54 134 C46 128 44 118 44 104", 9.8),
+        # Cute rounded piggy snout + nostril
+        P("M44 92 C26 90 22 104 24 114 C26 124 36 128 48 124", 9.6),
+        D(34, 108, 4.2),
+        # Perky folded ear + happy smiling eye + cheerful cheek smile + curly tail
+        P("M76 52 L66 28 C80 26 94 36 100 48", 9.4),
+        P("M64 88 Q74 78 84 88", 9.2),
+        P("M68 110 Q80 120 92 110", 8.6),
+        P("M162 88 C176 82 178 66 168 64 C158 62 158 76 172 78", 8.4),
+        # Two crisp generous wheels with hub dots
+        C(68, 144, 15, 9.6), C(130, 144, 15, 9.6),
+        D(68, 144, 4.5), D(130, 144, 4.5),
+    ],
 }
 
 

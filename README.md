@@ -10,11 +10,19 @@
 
 **Notion Glass Icons** 是一套面向全平台 Android 设备的图标包：Notion 风格的白色手绘线条图标，搭配深色液态玻璃底板。适配主流 Android 系统（One UI、ColorOS / OxygenOS / Realme UI、HyperOS / MIUI、HarmonyOS / EMUI / MagicOS、OriginOS / FuntouchOS、Nothing OS、Pixel / AOSP / LineageOS、ZenUI、Motorola、Sony Xperia、Flyme 等）的系统应用与国内外常用应用、开源软件及玩机工具，兼容所有主流桌面启动器与图标包协议。
 
-- 图标数：**20,691** 个，覆盖组件（activity）**64,250** 个
+- 图标数：**20,691** 个，覆盖组件（activity）**64,250** 个，提供 **方圆（默认）** 与 **圆形** 两套深色液态玻璃底板
+- **内置配套应用（中英双语）**：支持 60fps 浏览与搜索全部 20,691 枚图标、实时预览与一键切换方圆 / 圆形背景、自动扫描未适配应用并一键导出原图 ZIP 或提交 GitHub 适配申请、以及内置 GitHub Releases 检查更新与下载安装（顶部支持 `中 / EN` 实时切换）
 - 支持动态日历图标（覆盖 **282** 个日历组件，在 Lawnchair、Nova、Niagara、Smart Launcher、Apex、ADW 等启动器中按 1–31 日自动更新；Theme Park 等静态主题系统自动显示简洁的无日期日历图标，不会卡在错误日期）
 - 线条图标基于 [Lawnicons](https://github.com/LawnchairLauncher/lawnicons)、[Arcticons](https://github.com/Arcticons-Team/Arcticons) 等开源图标项目，并补充了大量自绘图标（完整来源与协议见 [NOTICE](NOTICE)）
 - 未收录的应用会自动套上玻璃底板并缩放原图标，保持桌面风格统一
 - 要求 Android 8.0 及以上
+
+<details>
+<summary>展开查看圆形液态玻璃预览 / Expand Circle liquid-glass preview</summary>
+
+![circle preview](docs/preview_circle.png)
+
+</details>
 
 <details>
 <summary>展开查看随机 300 枚图标预览 / Expand 300-icon random preview</summary>
@@ -25,7 +33,20 @@
 
 ### 下载
 
-在 [Releases](../../releases/latest) 页面下载最新的 `NotionGlassIcons-v1.0.10-public.apk` 并安装。
+在 [Releases](../../releases/latest) 页面按需选择背景形状并下载安装（两者包名相同，可直接覆盖切换，也可在应用内「形状」页一键下载切换）：
+
+- **方圆液态玻璃（默认 / Squircle）**：`NotionGlassIcons-v1.1.0-public.apk`
+- **圆形液态玻璃（Circle）**：`NotionGlassIcons-v1.1.0-circle-public.apk`
+
+### 应用内功能
+
+安装后直接打开 **Notion Icons** 应用即可使用：
+
+- **首页 / Home**：查看图标统计、内置 **检查更新**（自动匹配当前安装的方圆或圆形版本并支持应用内下载安装），以及三星 Theme Park 快捷入口与各系统应用说明。
+- **图标 / Icons**：流畅浏览与实时搜索全部 20,691 枚图标，支持「全部 / 本机已装 / 角色与特色 / 动态日历」筛选、方圆/圆形实时预览及桌面启动器单图标选择（`ACTION_PICK_ICON`）。
+- **形状 / Shape**：方圆与圆形双卡对比预览，一键切换应用内预览形状或直接下载切换对应形状的桌面安装包。
+- **申请 / Request**：自动扫描本机已装应用并比对当前覆盖列表，一键筛选未适配应用，自动提取应用名、包名、主 Activity、`appfilter.xml` 代码与 192×192 原图（支持直达 GitHub 预填申请表、导出 ZIP 压缩包或一键复制）。
+- **语言切换**：首次启动跟随系统语言，顶部支持 `中 / EN` 随时一键切换。
 
 ### 应用图标包
 
@@ -57,7 +78,9 @@
 
 ### 申请图标
 
-请使用 [图标申请模板](../../issues/new?template=icon_request.yml) 提交 issue，并提供：
+推荐直接在手机上打开 **Notion Icons › 申请** 页面：应用会自动扫描未适配软件并提取包名、主 Activity、`appfilter.xml` 条目与原图标 ZIP，支持一键打开预填的 GitHub 申请表或导出压缩包。
+
+也可手动使用 [图标申请模板](../../issues/new?template=icon_request.yml) 提交 issue，并提供：
 
 1. 应用名称与应用商店链接；
 2. 包名与启动 activity，格式为 `ComponentInfo{包名/activity}`。获取方式（任选其一）：
@@ -76,9 +99,9 @@
 pip install pillow lxml numpy playwright
 python -m playwright install chromium
 python tools\make_glass.py custom\glass 432
-python tools\render.py                  # 默认使用 .\work 或 $env:NI_SCRATCH
+python tools\render.py --flavor public --shape both   # 默认使用 .\work 或 $env:NI_SCRATCH
 $env:NOTIONICONS_KS_PASS = "<你的密码>"
-python tools\build_apk.py --flavor public   # 输出到 dist\
+python tools\build_apk.py --flavor public --shape both   # 输出方圆与圆形 APK 到 dist\
 ```
 
 签名前先设置 keystore 密码：`$env:NOTIONICONS_KS_PASS = "<你的密码>"`。若 `.sdk/release.keystore` 不存在，`tools/build_apk.py` 会用该密码自动生成一个新的 keystore。仓库里不包含任何签名密钥。
@@ -86,7 +109,7 @@ python tools\build_apk.py --flavor public   # 输出到 dist\
 ### 许可证
 
 - 图标作品（`custom/*.svg`、渲染出的全部图标和 APK 中的图标资源）：[CC BY-SA 4.0](LICENSE)。由于其中包含以 CC BY-SA 4.0 发布的图标衍生作品，整体图标作品须以相同协议发布；Apache-2.0 / MIT / CC0 等宽松协议允许其衍生内容作为整体的一部分合并分发（前提是保留 [NOTICE](NOTICE) 及相应许可全文）。
-- 源代码（`tools/` 中的脚本与生成的 Android 壳代码）：[Apache License 2.0](LICENSE-APACHE)。
+- 源代码（`android/` 配套应用源码与 `tools/` 构建脚本）：[Apache License 2.0](LICENSE-APACHE)。
 - 全部上游来源、协议与修改说明见 [NOTICE](NOTICE)。
 
 再分发或修改本图标包时，请保留 [NOTICE](NOTICE) 中的全部署名信息，并以 CC BY-SA 4.0 发布图标部分。
@@ -106,7 +129,8 @@ python tools\build_apk.py --flavor public   # 输出到 dist\
 
 **Notion Glass Icons** is a cross-platform Android icon pack featuring Notion-style hand-drawn white line glyphs on a dark liquid-glass tile. It covers system apps across major Android OEMs (One UI, ColorOS / OxygenOS / Realme UI, HyperOS / MIUI, HarmonyOS / EMUI / MagicOS, OriginOS / FuntouchOS, Nothing OS, Pixel / AOSP / LineageOS, ZenUI, Motorola, Sony Xperia, Flyme, etc.) alongside global & Chinese apps, FOSS projects and power-user tools, and supports all major launchers and icon-pack protocols.
 
-- **20,691** unique app icons covering **64,250** app components (activities)
+- **20,691** unique app icons covering **64,250** app components (activities), available in both **Squircle (default)** and **Circle** dark liquid-glass tile styles
+- **Built-in Companion App (CN / EN Bilingual)**: browse & search all 20,691 icons at 60fps, preview and switch between Squircle & Circle shapes, scan unthemed installed apps to export `appfilter.xml` + original icon ZIPs or open pre-filled GitHub issues, and check for / install GitHub Releases updates right inside the app (with a live `中 / EN` toggle in the top bar)
 - Dynamic calendar support (**282** calendar components automatically display days 1–31 on launchers that support dynamic calendars such as Lawnchair, Nova, Niagara, Smart Launcher, Apex and ADW; static theme engines such as Theme Park fall back to a clean dateless calendar icon rather than a frozen wrong date)
 - Line glyphs derived from [Lawnicons](https://github.com/LawnchairLauncher/lawnicons), [Arcticons](https://github.com/Arcticons-Team/Arcticons) and other open-source icon sets, plus original glyphs drawn for this project (full attribution and licenses in [NOTICE](NOTICE))
 - Unthemed apps receive the glass tile with a scaled-down original icon to keep the home screen visually unified
@@ -114,7 +138,20 @@ python tools\build_apk.py --flavor public   # 输出到 dist\
 
 ### Download
 
-Get the latest `NotionGlassIcons-v1.0.10-public.apk` from [Releases](../../releases/latest) and install it.
+Choose your preferred tile shape on [Releases](../../releases/latest) (both share the same package name and can be installed over each other, or switched directly inside the app's **Shape** tab):
+
+- **Squircle Liquid Glass (Default)**: `NotionGlassIcons-v1.1.0-public.apk`
+- **Circle Liquid Glass**: `NotionGlassIcons-v1.1.0-circle-public.apk`
+
+### Companion App Features
+
+Open **Notion Icons** after installation to use the built-in dashboard:
+
+- **Home**: Pack stats, built-in **Check for Updates** (automatically matches your installed Squircle or Circle variant with in-app download & install), quick Samsung Theme Park launch shortcut, and per-OS apply instructions.
+- **Icons**: Smooth 60fps virtualized browser & instant search over all 20,691 icons with All / Installed / Featured / Calendar filters, live Squircle/Circle preview, and full launcher icon-picker (`ACTION_PICK_ICON`) support.
+- **Shape**: Side-by-side Squircle vs Circle cards with real sample icon grids, instant in-app/picker shape switching, and one-tap shape APK download & install.
+- **Request**: Automatically scans installed launcher apps against bundled `appfilter.xml`, filters unthemed apps, and extracts app name, package, launcher activity, ready-to-paste `appfilter.xml` lines, and 192×192 original PNGs (submit via pre-filled GitHub Issue, shareable ZIP export, or clipboard copy).
+- **Bilingual UI**: Follows your system language by default with a one-tap live `中 / EN` toggle in the top bar.
 
 ### Apply the icon pack
 
@@ -146,7 +183,9 @@ Get the latest `NotionGlassIcons-v1.0.10-public.apk` from [Releases](../../relea
 
 ### Request an icon
 
-Open an issue with the [icon request template](../../issues/new?template=icon_request.yml) and include:
+The easiest way is right inside the app: open **Notion Icons › Request** to automatically scan unthemed apps and submit a pre-filled GitHub issue or export a ZIP bundle with `appfilter.xml` + original icons.
+
+You can also manually open an issue with the [icon request template](../../issues/new?template=icon_request.yml) and include:
 
 1. The app name and a store link.
 2. The package and launcher activity as `ComponentInfo{package/activity}`. Any of these works:
@@ -165,9 +204,9 @@ Requires Python 3.10+ (Pillow, lxml, numpy, playwright with chromium) and the An
 pip install pillow lxml numpy playwright
 python -m playwright install chromium
 python tools\make_glass.py custom\glass 432
-python tools\render.py                  # uses .\work or $env:NI_SCRATCH by default
+python tools\render.py --flavor public --shape both   # uses .\work or $env:NI_SCRATCH by default
 $env:NOTIONICONS_KS_PASS = "<your password>"
-python tools\build_apk.py --flavor public   # writes to dist\
+python tools\build_apk.py --flavor public --shape both   # writes Squircle & Circle APKs to dist\
 ```
 
 Set the keystore password before building: `$env:NOTIONICONS_KS_PASS = "<your password>"`. If `.sdk/release.keystore` does not exist, `tools/build_apk.py` generates a new one with that password. No signing keys are included in this repository.
@@ -175,7 +214,7 @@ Set the keystore password before building: `$env:NOTIONICONS_KS_PASS = "<your pa
 ### License
 
 - Icon artwork (`custom/*.svg`, every rendered icon and the icon resources in the APK): [CC BY-SA 4.0](LICENSE). Because the pack incorporates icons under CC BY-SA 4.0, the combined icon artwork must be shared under CC BY-SA 4.0; permissive upstream licenses (Apache-2.0, MIT, CC0, etc.) allow inclusion as part of the combined work as long as [NOTICE](NOTICE) and required license texts are preserved.
-- Source code (scripts in `tools/` and the generated Android stub): [Apache License 2.0](LICENSE-APACHE).
+- Source code (companion app in `android/` and scripts in `tools/`): [Apache License 2.0](LICENSE-APACHE).
 - Full upstream credits, licenses and modification notes are listed in [NOTICE](NOTICE).
 
 If you redistribute or modify this icon pack, preserve the attributions in [NOTICE](NOTICE) and release the icon artwork under CC BY-SA 4.0.

@@ -164,11 +164,11 @@ I = {
         P("M60 54 L94 86 Q102 94 94 102 L60 134", 13),
         P("M142 74 L118 96 Q110 104 118 112 L140 134", 13),
     ],
-    # 16. 富途牛牛: iconic Futu bull profile with twin curved horns and round eye
+    # 16. 富途牛牛: iconic geometric Futu bull profile (sweeping left horn, diagonal brow, plump snout, detached right horn & bold eye)
     "futu_niuniu": [
-        P("M30 108 H52 L70 72 C46 62 42 36 86 24 C66 44 74 58 96 72 L138 98 C146 104 146 116 140 128 L116 160 C106 168 92 166 82 156 V168", 12),
-        P("M142 102 C156 106 166 94 166 72 C174 96 170 124 146 128", 11),
-        C(88, 106, 15, 11),
+        P("M24 108 H50 L70 72 C42 64 40 34 92 22 C68 38 68 52 84 62 L130 88 C144 96 146 110 138 122 L114 156 C104 170 84 168 74 154 V168", 10.2),
+        P("M148 92 C164 98 168 82 164 62 C178 86 172 122 146 120", 10.0),
+        C(86, 104, 14, 9.8),
     ],
     # 17. 中信证券: enlarged roomy CITIC seal above clean standalone italic 'e' badge
     "citics_cn": [
@@ -255,13 +255,13 @@ I = {
         P("M158 96 A62 62 0 1 0 96 158 H140 A18 18 0 0 0 158 140 Z", 13),
         P("M132 114 A36 36 0 1 1 124 76 C134 92 124 114 104 118 C86 122 74 108 76 92 C78 80 90 74 100 80 C108 86 106 98 96 100", 11),
     ],
-    # 29. 猫箱: peeking cat resting on top of a rounded white card
+    # 29. 猫箱: sleek adorable cat peeking over crisp rounded card with big curious eyes looking left & hugging paw
     "maoxiang_ai": [
-        R(34, 98, 124, 62, 16, 12),
-        P("M44 98 V56 L56 32 L74 48 H94 L112 32 L124 56 C142 62 154 78 154 98", 12),
-        C(66, 74, 10, 9), C(102, 74, 10, 9),
-        D(62, 74, 4), D(98, 74, 4),
-        P("M158 118 C144 116 138 124 140 132 C142 140 152 140 158 136", 10),
+        R(28, 98, 136, 66, 18, 9.6),
+        P("M36 98 V56 C36 42 42 28 50 26 C58 24 68 36 78 44 H106 C116 36 126 24 134 26 C142 28 148 42 148 56 C156 68 160 82 160 98", 9.6),
+        C(68, 74, 11.5, 8.6), D(64, 74, 4.8),
+        C(112, 74, 11.5, 8.6), D(108, 74, 4.8),
+        P("M164 118 H140 C130 118 126 128 130 136 C134 142 144 142 164 140", 9.2),
     ],
     # 30. 番茄ToDo: clean faceted geometric tomato with bold leafy calyx
     "tomato_todo_cn": [
@@ -463,17 +463,16 @@ I = {
         P("M54 68 L74 98 L94 68 M74 98 V128", 11),
         P("M108 68 V128 M140 68 V128 M108 98 H140", 11),
     ],
-    # 58. 京东快递: JD puppy Joy peeking over parcel box with 'JDL'
+    # 58. 京东快递: adorable JD Puppy Joy with wide floppy ears peeking cleanly over crisp parcel box
     "jd_express_cn": [
-        # Puppy head + floppy ears
-        P("M56 88 C52 54 70 36 96 36 C122 36 140 54 136 88", 11),
-        P("M56 58 C34 56 22 70 28 84 C34 94 48 90 56 82", 11),
-        P("M136 58 C158 56 170 70 164 84 C158 94 144 90 136 82", 11),
-        D(78, 62, 6), D(114, 62, 6), E(96, 74, 8, 5, 8),
-        # Parcel box below
-        R(48, 94, 96, 68, 12, 12),
-        P("M78 94 V116 H114 V94", 9),
-        P("M68 134 H124", 10),
+        P("M50 96 C46 50 66 22 96 22 C126 22 146 50 142 96", 9.6),
+        P("M52 50 C28 46 18 62 24 78 C28 88 42 86 50 78", 9.2),
+        P("M140 50 C164 46 174 62 168 78 C164 88 150 86 142 78", 9.2),
+        E(75, 58, 6.2, 8.2, 8.6), E(117, 58, 6.2, 8.2, 8.6),
+        D(96, 72, 5.2), P("M84 84 Q96 92 108 84", 8.2),
+        R(44, 104, 104, 64, 14, 9.6),
+        P("M82 104 V124 H110 V104", 8.6),
+        P("M68 144 H124", 8.8),
     ],
     # 59. 丰巢: bold hexagon with striped circular beehive '丰' inside
     "hivebox_fc": [
@@ -531,21 +530,22 @@ I = {
         C(72, 112, 16, 10), C(120, 112, 16, 10),
         D(74, 112, 6), D(118, 112, 6),
     ],
-    # 67. 易车: wide friendly centered Yiche shark head with big eyes, curved smile and side fins
+    # 67. 易车: adorable round Yiche baby shark peeking warmly with big shiny eyes, pectoral fins & cheerful toothy shark grin
     "yiche_cn": [
-        P("M34 158 C34 86 58 34 96 34 C134 34 158 86 158 158", 12),
-        P("M34 124 L18 142 L34 148 M158 124 L174 142 L158 148", 11),
-        P("M56 158 C56 106 72 74 96 74 C120 74 136 106 136 158", 10),
-        D(78, 106, 7), D(114, 106, 7),
-        P("M72 128 Q96 154 120 128", 10),
+        P("M30 162 C26 102 48 44 96 44 C144 44 166 102 162 162 H30 Z", 9.8),
+        P("M32 126 L16 142 L30 150 M160 126 L176 142 L162 150", 9.2),
+        P("M50 162 C48 118 64 82 96 82 C128 82 144 118 142 162", 9.0),
+        E(76, 108, 7.5, 9.5, 8.8), E(116, 108, 7.5, 9.5, 8.8),
+        P("M74 134 Q96 124 118 134 L96 156 Z", 8.8),
     ],
-    # 68. 途虎养车: cute tiger head mascot with forehead '王' stripes
+    # 68. 途虎养车: adorable bold Tuhu tiger mascot with plump striped cheeks, round ears, airy 王 mark & joyful smile
     "tuhu_car_cn": [
-        P("M48 64 A18 18 0 1 1 74 48 H118 A18 18 0 1 1 144 64 C154 78 158 98 154 118 C148 148 124 162 96 162 C68 162 44 148 38 118 C34 98 38 78 48 64 Z", 12),
-        P("M82 60 H110 M86 72 H106 M96 54 V78", 8.5),
-        D(72, 100, 7), D(120, 100, 7),
-        P("M88 114 H104 L96 124 Z", 8.5),
-        P("M96 124 V134 M80 134 Q88 144 96 134 Q104 144 112 134", 9),
+        P("M46 64 C32 42 54 24 72 42 Q96 36 120 42 C138 24 160 42 146 64 C162 82 164 114 152 138 C140 158 118 166 96 166 C74 166 52 158 40 138 C28 114 30 82 46 64 Z", 9.6),
+        P("M80 54 H112 M84 68 H108 M96 48 V74", 8.2),
+        P("M32 114 L48 116 M160 114 L144 116", 8.4),
+        E(72, 100, 7, 9.5, 8.8), E(120, 100, 7, 9.5, 8.8),
+        P("M87 118 H105 L96 127 Z", 8.2),
+        P("M78 136 Q87 146 96 136 Q105 146 114 136", 8.8),
     ],
     # 69. 驾考宝典: sleek front-view car silhouette
     "jiakao_baodian": [
@@ -556,13 +556,16 @@ I = {
         R(74, 108, 44, 16, 6, 9),
         P("M24 76 L38 82 M168 76 L154 82", 10),
     ],
-    # 70. 平安好车主: large friendly centered horse mascot head (no micro Hi bubble)
+    # 70. 平安好车主: adorable friendly cartoon pony/horse mascot with prominent wavy mane forelock, perky ears & smiling muzzle
     "pingan_carowner": [
-        P("M64 56 L54 24 L86 44 H106 L138 24 L128 56 C148 72 154 98 148 122 C142 152 122 168 96 168 C70 168 50 152 44 122 C38 98 44 72 64 56 Z", 12),
-        P("M46 114 Q96 102 146 114", 10),
-        D(76, 86, 7.5), D(116, 86, 7.5),
-        D(86, 126, 5), D(106, 126, 5),
-        P("M76 144 Q96 158 116 144", 10),
+        P("M56 58 L42 22 C58 20 72 32 78 46", 9.4),
+        P("M136 58 L150 22 C134 20 120 32 114 46", 9.4),
+        P("M72 52 C84 28 112 28 122 52 C110 60 98 62 86 58", 9.2),
+        P("M56 58 C42 74 38 98 44 122 C50 152 70 166 96 166 C122 166 142 152 148 122 C154 98 150 74 136 58", 9.6),
+        P("M46 120 Q96 106 146 120", 8.8),
+        E(74, 86, 7.5, 10, 8.8), E(118, 86, 7.5, 10, 8.8),
+        D(82, 128, 3.8), D(110, 128, 3.8),
+        P("M74 144 Q96 158 118 144", 9.0),
     ],
     # 71. 蔚来: iconic NIO arch above inverted-V road chevron
     "nio_auto_cn": [
@@ -601,12 +604,13 @@ I = {
         P("M114 76 V118 A20 20 0 1 1 94 98", 11),
         C(96, 112, 34, 9),
     ],
-    # 77. 全民K歌: round singing bird/parrot with crest, open beak and microphone
+    # 77. 全民K歌: sleek iconic singing parrot with sweeping feather crest, bright eye, joyful open beak & crisp separated mic
     "wesing_karaoke": [
-        P("M154 88 C154 52 126 28 92 28 C78 28 66 32 56 38 L52 24 C42 36 32 60 32 94 C32 134 60 162 96 162 C112 162 126 156 138 144", 12),
-        C(94, 72, 15, 10), D(98, 72, 5),
-        P("M114 66 L146 78 L114 96", 10),
-        C(128, 120, 12, 10), P("M138 130 L158 150", 11),
+        P("M146 78 C146 42 118 22 84 24 C72 24 60 28 50 34 L44 20 C32 36 24 64 26 98 C28 138 56 164 94 164 C108 164 118 160 126 154", 9.8),
+        C(82, 74, 16, 9.2), D(86, 74, 5.5),
+        P("M110 64 C130 66 146 74 160 82 C144 92 126 98 110 96", 9.4),
+        P("M112 80 L142 82", 8.2),
+        C(136, 128, 12, 9.2), P("M146 138 L166 158", 9.6),
     ],
     # 78. 唱吧: bold stylized '唱吧' with top note bar
     "changba_cn": [
@@ -632,10 +636,10 @@ I = {
         P("M24 64 H70 L82 38 L96 90 L110 44 L122 64 H168", 11),
         P("M44 122 H148 M44 144 H148 M62 166 H130", 12),
     ],
-    # 81. 猫耳FM: big-headed sitting cat silhouette with petite body and curled tail
+    # 81. 猫耳FM: graceful smooth big-headed sitting cat silhouette with plush curved ears & sweeping curled tail
     "missevan_fm": [
-        P("M52 72 L46 28 L82 48 C92 46 100 46 110 48 L146 28 L140 72 C150 88 144 114 114 120 C118 142 114 162 104 166 H88 C78 162 74 142 78 120 C48 114 42 88 52 72 Z", 12),
-        P("M76 154 C50 158 34 144 38 124", 11),
+        P("M44 76 C40 54 42 32 50 26 C58 22 72 36 82 48 Q96 44 110 48 C120 36 134 22 142 26 C150 32 152 54 148 76 C158 94 148 118 118 122 C122 142 120 162 108 168 H84 C72 162 70 142 74 122 C44 118 34 94 44 76 Z", 9.8),
+        P("M74 156 C46 162 28 144 34 124 C38 114 48 116 48 124", 9.4),
     ],
     # 82. 晋江小说阅读: stylized 'jj' bookmark / open book ribbons
     "jjwxc_reader": [
@@ -644,34 +648,36 @@ I = {
         P("M88 54 L116 38 V138 L88 154 Z", 11),
         P("M132 48 L158 34 V134 L132 148 Z", 11),
     ],
-    # 83. 刺猬猫阅读: fluffy hedgehog-cat face with happy ^ ^ eyes and whiskers
+    # 83. 刺猬猫阅读: adorable fluffy hedgehog-cat with airy rounded mane halo, nestled cat ears, ^ ^ eyes & ω smile
     "ciweimao_novel": [
-        P("M34 156 C26 116 38 82 52 68 L62 48 L82 56 L96 42 L110 56 L130 48 L140 68 C154 82 166 116 158 156 Z", 12),
-        P("M64 112 Q74 98 84 112 M108 112 Q118 98 128 112", 10),
-        P("M82 134 Q89 144 96 134 Q103 144 110 134", 9),
-        P("M42 124 H56 M136 124 H150", 9),
+        P("M28 158 C20 126 24 94 38 74 C34 58 46 44 62 48 C68 30 82 26 96 36 C110 26 124 30 130 48 C146 44 158 58 154 74 C168 94 172 126 164 158 H28 Z", 9.6),
+        P("M56 84 L62 60 L82 76 M136 84 L130 60 L110 76", 8.8),
+        P("M58 114 Q70 98 82 114 M110 114 Q122 98 134 114", 9.2),
+        P("M84 134 Q90 142 96 134 Q102 142 108 134", 8.6),
+        P("M42 128 H56 M136 128 H150", 8.2),
     ],
-    # 84. 森空岛: sleek cloud-bunny floating island spirit with tall diagonal left-tilted ears
+    # 84. 森空岛: sleek floating Skland bunny-spirit with tall sweeping diagonal ears & cleanly joined cloud puff
     "skland_cn": [
-        P("M72 86 L40 46 C34 36 46 26 58 38 L88 74", 11),
-        P("M90 74 L82 28 C82 18 98 18 104 34 L112 76", 11),
-        P("M72 86 C52 90 36 106 38 128 C40 148 64 156 102 154 C138 152 166 142 164 122 C162 102 136 80 112 76", 12),
-        P("M54 114 A18 18 0 0 0 32 148 H76 A16 16 0 0 0 76 116", 10),
-        D(116, 114, 7),
+        P("M72 80 L34 40 C26 30 40 18 52 32 L88 70", 9.6),
+        P("M92 68 L84 26 C84 16 100 16 106 32 L114 72", 9.6),
+        P("M72 80 C52 88 46 112 58 132 C72 152 108 156 142 144 C166 136 172 116 158 98 C144 82 126 74 114 72", 9.6),
+        C(118, 108, 7.5, 8.2),
+        P("M52 118 C34 118 22 132 26 148 C28 160 40 164 56 164 H92 C104 164 110 156 104 148", 9.2),
     ],
-    # 85. 爱发电: smiling ghost mascot with sweeping lightning cowlick
+    # 85. 爱发电: plump charming smiling ghost mascot with sweeping lightning-swirl crest & stubby side arms
     "afdian_cn": [
-        P("M134 128 C144 110 144 82 124 68 C100 50 56 50 32 42 C58 58 66 72 56 84 C44 96 42 122 60 138 C82 158 122 152 134 128 Z", 12),
-        P("M52 122 C38 124 34 138 46 142 M136 120 C150 122 154 136 142 140", 10),
-        D(82, 102, 6), D(110, 102, 6),
-        P("M74 120 Q96 138 118 118", 10),
+        P("M24 38 C58 34 102 36 132 60 C158 80 162 118 142 144 C122 168 78 168 54 146 C34 128 34 100 50 82 C60 72 56 58 24 38 Z", 9.8),
+        P("M42 128 C26 132 24 148 38 152 M150 124 C166 126 168 142 154 146", 9.2),
+        E(78, 102, 6, 8.5, 8.8), E(114, 102, 6, 8.5, 8.8),
+        P("M72 124 Q96 146 120 122", 9.2),
     ],
-    # 86. 米画师: cute round bunny-spirit with tilted ears and waving paw
+    # 86. 米画师: adorable tilted marshmallow bunny-spirit with soft ears, plump cheeks & cute waving paw
     "mihuashi_cn": [
-        P("M64 78 L54 34 C52 24 68 22 76 38 L88 68 C94 66 102 66 108 68 L118 32 C122 20 138 24 136 40 L128 78", 12),
-        P("M64 78 C50 96 46 128 52 162 H144 C150 128 144 96 128 78", 12),
-        P("M50 136 L30 112 C24 102 36 92 44 102 L54 116", 10),
-        D(84, 108, 6), D(116, 108, 6), E(100, 122, 6, 4, 8),
+        P("M64 74 L48 32 C44 20 62 16 72 32 L88 64 Q102 60 112 64 L122 28 C126 16 144 20 142 36 L132 76", 9.6),
+        P("M64 74 C44 92 40 126 48 158 C50 164 56 166 64 166 H138 C148 166 154 162 154 152 C158 122 150 92 132 76", 9.6),
+        P("M48 134 L26 112 C18 102 30 90 40 100 L52 114", 9.2),
+        E(82, 108, 6.5, 9, 8.8), E(120, 104, 6.5, 9, 8.8),
+        P("M94 126 Q102 133 110 126", 8.4),
     ],
     # 87. 掌上穿越火线: bold sweeping angular 'CF' wing emblem
     "cf_helper_cn": [
@@ -696,13 +702,14 @@ I = {
         # i
         P("M154 96 V134 M146 134 H162", 11), D(154, 70, 7),
     ],
-    # 90. 开心消消乐: cute plump yellow chick mascot with 3-feather tuft and beak
+    # 90. 开心消消乐: plump adorable yellow chick with curved 3-feather tuft, tiny side wings, bright eyes & smiling beak
     "anipop_cn": [
-        P("M96 48 C134 48 160 76 160 112 C160 146 132 164 96 164 C60 164 32 146 32 112 C32 76 58 48 96 48 Z", 12),
-        P("M96 48 L82 24 M96 48 V20 M96 48 L114 26", 11),
-        C(72, 102, 12, 10), C(120, 102, 12, 10),
-        D(74, 102, 5), D(118, 102, 5),
-        P("M86 122 L96 114 L106 122 L96 136 Z", 9),
+        P("M96 48 C134 48 160 76 160 114 C160 148 132 166 96 166 C60 166 32 148 32 114 C32 76 58 48 96 48 Z", 9.6),
+        P("M96 48 C90 32 78 24 72 28 M96 48 C96 30 98 20 104 20 M96 48 C108 34 120 28 126 34", 9.2),
+        P("M34 114 C20 116 18 134 34 138 M158 114 C172 116 174 134 158 138", 9.0),
+        P("M56 96 C64 88 76 88 82 96", 8.8), E(69, 106, 8, 10, 8.6),
+        P("M110 96 C116 88 128 88 136 96", 8.8), E(123, 106, 8, 10, 8.6),
+        P("M84 126 Q96 116 108 126 Q96 142 84 126 Z", 8.8),
     ],
     # 91. 咕咚: smooth speech-drop ring with clean separated leaping C-runner and round head dot
     "codoon_fit": [

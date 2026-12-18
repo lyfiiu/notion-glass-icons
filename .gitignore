@@ -13,6 +13,7 @@
 !/.github/
 !/tools/
 !/custom/
+!/android/
 !/third_party/
 
 # Toolchain, signing keys, build outputs, release assets (APKs go to GitHub Releases)
@@ -47,7 +48,12 @@ mapping.json
 
 # Third-party commercial assets (iGlass Dark). Used only by the personal build.
 custom/iconback*.png
-custom/iconmask.png
+custom/iconmask*.png
+
+# Compiled Java / Android temp artifacts
+*.class
+*.dex
+android/build/
 
 # Large upstream lookups (re-download with: python tools/coverage.py fetch)
 third_party/appfilters/

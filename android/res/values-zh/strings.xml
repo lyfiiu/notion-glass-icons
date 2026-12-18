@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Notion Icons</string>
+  <string name="theme_title">Notion Icons</string>
+  <string name="theme_name">Notion Icons</string>
+  <string name="app_full_name">Notion Glass Icons</string>
+  <string name="app_tagline">深色液态玻璃手绘简约图标包</string>
+  <string name="tab_home">首页</string>
+  <string name="tab_icons">图标</string>
+  <string name="tab_shape">形状</string>
+  <string name="tab_request">申请</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Notion Icons</string>
+  <string name="theme_title">Notion Icons</string>
+  <string name="theme_name">Notion Icons</string>
+  <string name="iconpack">com.liyifu.notionicons</string>
+  <bool name="config_iconpack">true</bool>
+  <bool name="enableIconPack">true</bool>
+  <string name="app_full_name">Notion Glass Icons</string>
+  <string name="app_tagline">Hand-drawn monochrome icons on dark liquid glass</string>
+  <string name="tab_home">Home</string>
+  <string name="tab_icons">Icons</string>
+  <string name="tab_shape">Shape</string>
+  <string name="tab_request">Request</string>
+</resources>

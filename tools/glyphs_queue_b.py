@@ -30,20 +30,37 @@ I = {
                 P("M106 78 C126 82 142 94 152 110 L118 112 C110 102 106 90 106 78 Z", 10),
                 P("M34 86 L90 82", 10),
                 P("M34 154 L162 156 M68 138 L52 168", 10)],
-    # 30 AcFun: AC娘 face - bob hair, pointed bangs, round hair buns
-    "acfun_cn": [C(46, 62, 22), C(146, 62, 22),
-                 P("M58 82 C66 50 126 50 134 82 C146 110 146 136 140 158 M58 82 C46 110 46 136 52 158"),
-                 P("M62 96 L80 80 L90 98 L104 78 L116 98 L130 92", 10),
-                 P("M64 110 C64 140 78 156 96 156 C114 156 128 140 128 110", 10),
-                 D(80, 122, 7), D(112, 122, 7)],
-    # 31 斗鱼: bold left-facing shark with upright dorsal fin, big eye, simple grin, separated rocket below
-    "douyu_cn": [P("M22 76 C34 40 70 26 106 30 L132 18 C144 26 148 40 142 54 C154 74 146 102 122 110 "
-                   "C86 116 50 100 22 76 Z", 12),
-                 C(68, 58, 13, 10), D(72, 58, 5.5),
-                 P("M62 84 C86 102 114 98 130 74", 10),
-                 P("M80 92 L90 78 L100 94 L110 80", 9),
-                 P("M34 130 C56 120 88 126 112 142 L100 164 C72 166 46 154 34 130 Z", 11),
-                 D(66, 144, 5.5), P("M106 138 L124 134 M96 162 L110 172 M112 152 L134 162", 9)],
+    # 30 AcFun: Kazumi-style AC娘 with sculpted plump twin buns, flowing ribbons, layered bob & bright chibi eyes
+    "acfun_cn": [
+        # Plump iconic twin Chinese hair buns + flowing ribbon tails
+        P("M60 54 C48 26 18 32 18 62 C18 82 32 92 46 92", 9.2),
+        P("M132 54 C144 26 174 32 174 62 C174 82 160 92 146 92", 9.2),
+        P("M30 90 C22 106 22 120 30 130 M162 90 C170 106 170 120 162 130", 8.6),
+        # Smooth bob crown + inward-curling bob hair framing face
+        P("M56 62 C68 34 124 34 136 62", 9.4),
+        P("M56 62 C42 84 38 122 46 156 C52 152 56 144 58 132", 9.2),
+        P("M136 62 C150 84 154 122 146 156 C140 152 136 144 134 132", 9.2),
+        # Iconic M-parted wispy curved bangs lifted cleanly ABOVE eyes
+        P("M50 86 C60 74 68 62 74 52 C76 68 84 80 96 86 C108 80 116 68 118 52 C124 62 132 74 142 86", 9.0),
+        # Soft plump chibi chin
+        P("M54 120 C60 144 76 156 96 156 C116 156 132 144 138 120", 9.4),
+        # Bright wide-set chibi eyes with generous breathing room
+        P("M59 108 C65 98 78 98 84 106", 9.0), E(71, 119, 8.8, 11.2, 8.8),
+        P("M108 106 C114 98 127 98 133 108", 9.0), E(121, 119, 8.8, 11.2, 8.8),
+        # Sweet tiny smile + crisp sailor collar
+        P("M87 140 Q96 146 105 140", 8.5),
+        P("M76 156 L66 170 L96 162 L126 170 L116 156", 9.0),
+    ],
+    # 31 斗鱼: dynamic cartoon Douyu shark with dorsal fin, bright eye & bold toothy grin hugging a sleek rocket
+    "douyu_cn": [
+        P("M24 84 C36 44 74 28 110 34 L132 18 C144 28 146 44 138 56 C158 72 166 104 152 134 C144 148 134 152 128 140 C130 124 128 114 118 106", 9.6),
+        P("M24 84 C44 102 74 110 106 100 C118 96 126 88 130 78", 9.4),
+        P("M60 96 L74 84 L88 98 L102 84", 8.2),
+        C(68, 62, 13, 9.0), D(72, 62, 5.2),
+        P("M34 122 C54 116 84 122 106 138 L94 162 C68 164 44 148 34 122 Z", 9.4),
+        C(66, 139, 6.5, 7.6),
+        P("M102 144 L126 156 M96 158 L116 170", 8.6),
+    ],
     # 32 咪咕视频: bold Migu M - left stem + upper-left arm, sweeping lower-left to top-right slash, right stem
     "migu_video_cn": [P("M42 118 V40 L84 74", 15), P("M46 152 L150 40 V152", 15)],
     # 33 搜狐视频: 狐 (fox) with proper 竖提 in 瓜
@@ -68,13 +85,27 @@ I = {
                      P("M44 36 V160"), P("M26 72 L30 96 M62 68 L68 82", 10),
                      P("M78 62 H124 V100"), P("M70 100 H136"), P("M102 40 V100 C98 128 88 146 70 160"),
                      P("M106 114 C116 134 128 148 140 156"), P("M162 44 V120"), D(162, 150, 9))],
-    # 36 漫画台: small round-eared girl with clean 4-pt sparkle eyes peeking over an open book
-    "manhuatai_cn": [P("M52 60 C40 44 48 24 68 28 C76 32 78 42 76 50", 10),
-                     P("M140 60 C152 44 144 24 124 28 C116 32 114 42 116 50", 10),
-                     P("M42 118 C38 74 62 48 96 48 C130 48 154 74 150 118"),
-                     P("M54 80 L72 68 L84 82 L98 66 L112 82 L138 74", 10),
-                     P("M72 96 V118 M62 107 H82", 9), P("M120 96 V118 M110 107 H130", 9),
-                     P("M28 142 L96 132 L164 142 V168 L96 158 L28 168 Z"), P("M96 132 V158", 10)],
+    # 36 漫画台: Kazumi-style fluffy round-eared chibi with true 4-pt sparkle-star eyes peeking over open comic book
+    "manhuatai_cn": [
+        # Cute plump round ears + arched headband crown
+        P("M50 56 C34 36 48 16 70 24 C80 28 82 38 78 46", 9.2),
+        P("M142 56 C158 36 144 16 122 24 C112 28 110 38 114 46", 9.2),
+        P("M76 42 Q96 32 116 42", 9.2),
+        # Fluffy side hair with playful cheek-tuft flicks
+        P("M50 56 C34 70 28 94 34 112 L24 120 C32 126 40 128 46 126", 9.2),
+        P("M142 56 C158 70 164 94 158 112 L168 120 C160 126 152 128 146 126", 9.2),
+        # 3-tuft soft curved bangs lifted cleanly ABOVE starry eyes
+        P("M46 80 C56 70 64 58 72 48 C74 64 84 76 96 80 C94 68 98 56 104 48 C110 64 122 74 146 80", 9.0),
+        # Soft cheeks curving into open comic book
+        P("M48 114 C50 128 56 136 64 140 M144 114 C142 128 136 136 128 140", 9.0),
+        # Two crisp curved 4-point sparkle-star eyes with generous breathing room
+        P("M72 95 Q75 107 86 110 Q75 113 72 125 Q69 113 58 110 Q69 107 72 95 Z", 8.2),
+        P("M120 95 Q123 107 134 110 Q123 113 120 125 Q117 113 106 110 Q117 107 120 95 Z", 8.2),
+        # Cute happy mouth + sleek arched open comic book
+        P("M90 130 Q96 135 102 130", 8.0),
+        P("M24 144 Q60 132 96 146 Q132 132 168 144 V170 Q132 158 96 172 Q60 158 24 170 Z", 9.2),
+        P("M96 146 V172", 8.8),
+    ],
     # 37 EhViewer: serif "Eh"
     "ehviewer_cn": [P("M40 50 V144"), P("M28 50 H96 V62", 10), P("M40 96 H82 M82 86 V106", 10),
                     P("M28 144 H98 V130", 10), P("M126 40 V144"), P("M114 40 H126", 10),

@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v1.1.0 (2026-12-18)
+
+- **全新内置液态玻璃配套应用（中英双语）/ New Built-in Dark Liquid Glass Companion App (CN / EN)**:
+  - **内置图标查看 / Icon Browser**：60fps 虚拟化网格流畅浏览与实时搜索全部 **20,691** 枚图标，支持「全部 / 本机已装 / 角色与特色 / 动态日历」筛选、实时方圆/圆形预览、详情弹窗及启动器单图标选择（`ACTION_PICK_ICON`）
+  - **内置背景形状选择 / Shape Selector**：新增 **圆形液态玻璃底板**（`NotionGlassIcons-v1.1.0-circle-public.apk`），与默认 **方圆液态玻璃**（`NotionGlassIcons-v1.1.0-public.apk`）双卡对比展示，支持实时切换应用内预览形状与一键下载切换对应形状 APK
+  - **内置图标适配申请 / Icon Adaptation Request**：自动扫描本机已装应用并比对 `appfilter.xml`，一键筛选未适配应用并提取应用名、包名、Activity、`appfilter.xml` 代码与 192×192 原图，支持 GitHub 预填提交、导出 ZIP 压缩包与一键复制
+  - **内置检查更新 / Check for Updates**：接入 GitHub Releases API 自动/手动检测更新，自动匹配当前已装形状（方圆或圆形）并支持应用内断点下载与安装
+  - **完整中英双语 & Android 15 沉浸适配 / Full Bilingual & Edge-to-Edge**：跟随系统语言，顶部支持 `中 / EN` 一键实时切换，适配 Android 8–15 刘海屏与手势导航栏
+- **51 枚人物与动物图标 Kazumi 风格精修 / Kazumi-style Refinement of 51 Character & Animal Mascot Icons**：全面重绘 11 枚主力设备吉祥物（`huifeiya`、`dandan_lib`、`haha_travel_esim`、`bili_antifraud`、`arcteryx`、`duckusb`、`starryblu`、`tmall`、`ghostsam`、`hookvip`、`httpcanary`）以及 40 枚热门目录人物与动物图标，统一采用精简流畅的纯矢量贝塞尔描边，在手机 72px 桌面尺寸与方圆/圆形底板下均清晰可爱
+
 ## v1.0.10 (2026-12-18)
 
 - **Kazumi 风格二次元人物与可罗达重绘 / Kazumi-style redesign of Kuroda42 & anime character icons**：参考 Lawnicons 中 `kazumi` 的清爽手绘比例与层次刘海，全面重绘 **可罗达（`gogh`）** 及 **7 枚二次元人物图标**（`anich`、`laqoo`、`picacg_girl`、`ppcat`、`shidai_lib`、`xiyu`、`qq_comic_cn`）。全部采用精简纯矢量贝塞尔描边路径（12–22 条干净路径，圆润线条，为眼睛与发丝保留充足呼吸空间），在桌面小尺寸下依然清晰可爱、与全套图标风格高度统一 / Redesigned **Kuroda42 (`gogh`)** and **7 anime character icons** (`anich`, `laqoo`, `picacg_girl`, `ppcat`, `shidai_lib`, `xiyu`, `qq_comic_cn`) in a cohesive Kazumi-inspired chibi line-art style with layered pointed bangs, expressive eyes, and clean pure-vector Bézier strokes (12–22 uncluttered paths per icon) tuned for crisp legibility at phone home-screen size (`20,691` unique icons, `64,250` components, `282` dynamic calendars, `113.94 MB`)

@@ -80,19 +80,27 @@ def spiral_path(cx, cy, r_start, r_end, turns=1.85, steps=48, start_deg=110):
 I = {
     # ================== BATCH 1: LSPosed / Xposed / Root / KernelSU / Proxy ==================
 
-    # 1. SukiSU Ultra (com.sukisu.nova): centered cute SukiSU catgirl chibi head (cat ears, bangs, cheerful eyes & smile)
+    # 1. SukiSU Ultra (com.sukisu.nova): Kazumi-style fluffy catgirl chibi with perky cat ears, wavy twin hair & bright eyes
     "sukisu_ultra": [
-        # Perky cat ears + fluffy anime hair silhouette framing both cheeks
-        P("M48 72 L38 26 L78 48 C90 44 102 44 114 48 L154 26 L144 72 "
-          "C162 92 164 124 150 154"),
-        P("M48 72 C30 92 28 124 42 154"),
-        # Clean rounded chibi jawline
-        P("M52 96 C52 138 70 160 96 160 C122 160 140 138 140 96", 11),
-        # Parted wispy anime bangs
-        P("M54 86 L74 64 L90 86 L104 62 L120 86 L138 78", 10),
-        # Large cheerful anime eyes + happy smile
-        D(74, 114, 8), D(118, 114, 8),
-        P("M86 136 Q96 146 106 136", 10),
+        # Smooth fluffy cat ears + rounded crown
+        P("M42 74 C36 52 34 32 42 26 C52 24 68 36 80 46 Q96 42 112 46 C124 36 140 24 150 26 C158 32 156 52 150 74", 9.4),
+        # Wavy flaring twin side hair curling softly around cheeks
+        P("M42 74 C24 94 20 124 28 148 C34 162 46 164 50 154 C42 142 42 124 46 106", 9.2),
+        P("M150 74 C168 94 172 124 164 148 C158 162 146 164 142 154 C150 142 150 124 146 106", 9.2),
+        # Inner cheek-framing hair locks (generous space away from eyes)
+        P("M46 86 C44 108 46 124 52 134", 9.0),
+        P("M146 86 C148 108 146 124 140 134", 9.0),
+        # Layered 3-tuft wispy curved bangs cleanly ABOVE eyes
+        P("M48 84 C58 74 64 60 70 48 C70 66 80 82 96 88 C90 76 90 64 94 52 C102 68 112 80 122 84 C122 70 124 58 128 48 C132 62 138 76 144 84", 9.0),
+        # Plump soft chibi chin
+        P("M50 124 C56 146 74 156 96 156 C118 156 136 146 142 124", 9.4),
+        # Big bright wide-set anime eyes with generous breathing room
+        P("M58 106 C66 98 78 98 84 106", 9.0), E(71, 117, 9, 11, 8.8),
+        P("M108 106 C114 98 126 98 134 106", 9.0), E(121, 117, 9, 11, 8.8),
+        # Tiny adorable ω cat smile + crisp shirt collar
+        P("M86 139 Q91 145 96 139 Q101 145 106 139", 8.4),
+        P("M78 156 L66 170 L96 162 L126 170 L114 156", 8.8),
+        P("M54 172 L68 164 M138 172 L124 164", 8.8),
     ],
 
     # 2. KnoxPatch (io.mesalabs.knoxpatch): padlock with snapped/cracked top-right shackle + 3 burst sparks
@@ -157,17 +165,20 @@ I = {
         P("M148 36 V156", 14),
     ],
 
-    # 8. 油管助手 (com.wovow.youtubehelper): angry cartoon tomato with leafy calyx crown and jagged grin
+    # 8. 油管助手 (com.wovow.youtubehelper): expressive grumpy cartoon tomato with lush leafy calyx, fierce brows & bold grin
     "youtube_helper_xp": [
-        E(96, 108, 66, 56),
-        # Leafy tomato stem & calyx
-        P("M96 52 L92 26 M96 52 L66 40 M96 52 L126 40 M96 52 L78 62 M96 52 L114 62", 10),
-        # Furrowed V-eyebrows + eyes
-        P("M62 82 L88 94 M130 82 L104 94", 10),
-        D(76, 102, 7), D(116, 102, 7),
-        # Wide angry jagged-toothed grin
-        P("M60 128 Q96 150 132 128 Q96 118 60 128 Z", 10),
-        P("M76 126 V136 M96 124 V138 M116 126 V136", 8),
+        # Plump tomato body with gentle crown dimple
+        P("M96 58 C118 52 162 66 164 108 C166 148 134 166 96 166 C58 166 26 148 28 108 C30 66 74 52 96 58 Z", 9.8),
+        # Lush curved stem & leafy calyx crown
+        P("M96 58 C94 40 98 28 106 24", 9.4),
+        P("M96 58 C78 46 62 44 48 48 M96 58 C114 46 130 44 144 48", 9.2),
+        # Fierce angled brows cleanly ABOVE expressive round eyes
+        P("M54 80 L88 94 M138 80 L104 94", 9.4),
+        C(70, 105, 11.5, 8.6), D(73, 105, 4.5),
+        C(122, 105, 11.5, 8.6), D(119, 105, 4.5),
+        # Crisp bold angry jagged-tooth grin
+        P("M58 136 Q96 124 134 136 C126 154 66 154 58 136 Z", 9.0),
+        P("M78 132 V146 M96 130 V148 M114 132 V146", 7.4),
     ],
 
     # 9. NGA净化 (com.chrxw.purenga): clean 4-toe paw print
@@ -191,29 +202,45 @@ I = {
         P("M48 134 C54 116 70 116 74 130 C78 142 94 142 100 126 C106 116 120 118 124 132 C128 140 140 138 146 124", 10),
     ],
 
-    # 11. 模了个块 (lzlnb.cnm.hook): cute chibi bob-haired anime girl face
+    # 11. 模了个块 (lzlnb.cnm.hook): Kazumi-style white-haired chibi girl with soft layered bob & gentle gaze
     "molegekuai": [
-        P("M46 154 C32 130 30 92 42 64 C54 36 74 28 96 28 C118 28 138 36 150 64 C162 92 160 130 146 154"),
-        P("M52 90 L72 72 L86 92 L100 70 L116 92 L138 82", 10),
-        P("M52 96 C52 134 72 158 96 158 C120 158 140 134 140 96", 10),
-        C(76, 114, 10, 10), C(116, 114, 10, 10),
-        P("M88 138 Q96 144 104 138", 9),
+        # Smooth flowing white bob crown & cheek-hugging inward curls
+        P("M96 22 C48 22 24 58 22 114 C20 140 30 158 46 164", 9.4),
+        P("M96 22 C144 22 168 58 170 114 C172 140 162 158 146 164", 9.4),
+        P("M44 80 C40 108 42 132 54 146", 9.2),
+        P("M148 80 C152 108 150 132 138 146", 9.2),
+        # Parted wispy 3-tuft curved bangs cleanly ABOVE eyes
+        P("M46 84 C56 74 62 58 66 46 C68 64 76 78 86 84 C88 70 92 56 96 46 C100 64 106 80 114 86 C118 72 122 56 126 46 C130 60 136 74 146 84", 9.0),
+        # Soft plump chibi chin (clean separation above collar)
+        P("M52 122 C58 144 74 154 96 154 C118 154 134 144 140 122", 9.4),
+        # Big gentle soft-lidded wide-set chibi eyes
+        P("M56 105 C64 101 76 101 84 106", 9.2), E(70, 117, 9.5, 11.5, 8.8),
+        P("M108 106 C116 101 128 101 136 105", 9.2), E(122, 117, 9.5, 11.5, 8.8),
+        # Tiny adorable 'o' mouth + single crisp curved cozy collar cleanly below chin
+        C(96, 138, 4.2, 7.4),
+        P("M52 170 C66 160 126 160 140 170", 9.2),
     ],
 
-    # 12. HookForVip (com.wye4.hookforvip): winking anime girl with prominent upper-left ribbon bow
+    # 12. HookForVip (com.wye4.hookforvip): Kazumi-style winking long-haired anime girl with sculpted upper-left ribbon bow
     "hookforvip": [
-        # Clear bow ribbon floating at upper-left
-        P("M24 44 L54 58 L30 74 Z M72 24 L54 58 L78 46 Z", 9),
-        # Wide flowing anime hair silhouette
-        P("M82 38 C98 30 120 32 138 46 C158 62 166 96 160 138 C156 152 148 160 140 164"),
-        P("M42 82 C34 108 36 140 48 162"),
-        # Soft parted bangs + clean chin
-        P("M56 86 C76 70 98 72 112 88 C126 74 140 78 148 92", 10),
-        P("M56 100 C58 136 78 158 102 158 C124 158 142 136 144 100", 10),
-        # Left open sparkling eye + right happy wink arc + tiny smile
-        C(80, 116, 9, 10),
-        P("M114 116 Q124 104 134 116", 10),
-        P("M94 138 Q102 144 110 138", 9),
+        # Prominent sculpted ribbon bow nestled cleanly at upper-left + flowing tail
+        P("M56 50 C34 28 18 44 28 60 C36 68 48 62 56 50 C52 24 72 18 80 34 C82 44 70 50 56 50 Z", 8.6),
+        P("M46 60 L26 82", 8.6),
+        # Flowing long wavy pastel hair silhouette
+        P("M80 32 C102 22 134 24 152 48 C168 68 172 106 166 148 C164 160 158 168 152 170", 9.4),
+        P("M34 76 C24 104 22 138 28 170", 9.4),
+        P("M48 86 C44 114 44 142 52 168", 9.0),
+        P("M146 86 C150 114 148 142 138 168", 9.0),
+        # Soft sweeping 3-tuft wispy bangs cleanly ABOVE eyes
+        P("M50 86 C60 76 68 62 74 48 C76 68 86 84 100 90 C100 76 104 64 110 52 C116 70 128 82 146 88", 9.0),
+        # Soft chibi jawline
+        P("M50 122 C58 146 76 156 98 156 C120 156 136 144 144 122", 9.4),
+        # Left wide bright eye + right playful '<' wink
+        P("M58 106 C66 96 80 96 86 106", 9.2), E(72, 118, 9.5, 12, 8.8),
+        P("M134 107 L114 116 L134 125", 9.2),
+        # Cheeky gentle smile + clean collar notch
+        P("M88 138 Q98 145 108 138", 8.6),
+        P("M52 170 L76 158 L98 168 L120 158 L144 170", 9.0),
     ],
 
     # 13. Hyper Helper (dev.lackluster.mihelper): bold stylized HYPER wordmark
@@ -272,20 +299,28 @@ I = {
         D(108, 142, 8), D(134, 142, 8),
     ],
 
-    # 20. bilimiao (com.a10miaomiao.bilimiao): soft rounded chibi mascot head with ahoge, side hair locks, forehead dot & friendly eyes
+    # 20. bilimiao (com.a10miaomiao.bilimiao): Kazumi-style chibi with ahoge, side ponytail, forehead gem & cute paws by cheeks
     "bilimiao": [
-        # Soft round hair dome + playful top ahoge curl + flowing side hair locks
-        P("M96 42 C94 24 112 20 120 32", 10),
-        P("M46 84 C46 52 68 40 96 40 C124 40 146 52 146 84 C154 102 160 118 164 134"),
-        P("M46 84 C38 102 32 118 28 134"),
-        # Clean rounded chibi cheeks & chin
-        P("M52 100 C52 138 70 158 96 158 C122 158 140 138 140 100", 11),
-        # Clean parted bangs + signature small forehead circle
-        P("M54 88 L76 70 L96 86 L116 70 L138 88", 10),
-        C(96, 58, 7, 8),
-        # Larger friendly oval eyes + cheerful open smile
-        E(74, 110, 9, 12, 10), E(118, 110, 9, 12, 10),
-        P("M82 134 Q96 146 110 134", 10),
+        # Playful top ahoge + smooth chibi hair dome & side ponytail on right
+        P("M92 32 C92 16 112 14 118 26", 9.0),
+        P("M92 32 C52 32 30 60 26 106 C24 122 30 134 40 138", 9.4),
+        P("M92 32 C130 32 150 58 152 104 C152 120 148 132 138 138", 9.4),
+        P("M148 64 C168 60 176 84 166 110 C162 120 154 124 148 120", 9.2),
+        # Signature forehead ring gem with generous open air in parted bangs
+        C(92, 54, 5.5, 7.2),
+        P("M40 90 C54 80 66 68 74 56 M144 90 C130 80 118 68 110 56", 9.0),
+        P("M70 74 C78 84 86 88 92 88 C98 88 106 84 114 74", 8.8),
+        # Soft chibi cheeks curving cleanly into lowered cute paws (zero overlap)
+        P("M44 120 C46 130 50 138 56 144 M140 120 C138 130 134 138 128 144", 9.2),
+        P("M68 154 Q92 160 116 154", 9.2),
+        # Big bright wide-set cheerful anime eyes
+        P("M54 106 C62 96 74 96 80 105", 9.0), E(67, 117, 9, 11, 8.8),
+        P("M104 105 C110 96 122 96 130 106", 9.0), E(117, 117, 9, 11, 8.8),
+        # Cheerful tiny smile + cute little rounded paws tucked cleanly at lower cheeks
+        P("M84 138 Q92 146 100 138", 8.6),
+        P("M44 166 C34 156 38 140 50 140 C62 140 66 152 60 164", 8.8),
+        P("M140 166 C150 156 146 140 134 140 C122 140 118 152 124 164", 8.8),
+        P("M64 170 Q92 162 120 170", 8.8),
     ],
 
     # ================== BATCH 2: FOSS Apps, Tools & Media ==================
@@ -374,13 +409,15 @@ I = {
         D(154, 40, 10),
     ],
 
-    # 31. ArrMatey (com.dnfapps.arrmatey): geometric line-art pirate parrot head facing left
+    # 31. ArrMatey (com.dnfapps.arrmatey): bold balanced geometric pirate parrot head facing left
     "arrmatey": [
-        # Back of head, top crest curving to hooked left beak, and neck
-        P("M138 164 V64 C138 36 118 28 96 28 C62 28 42 52 42 92 H80 C62 92 52 104 54 120 H82 V146 L112 164"),
-        P("M82 28 V146"),
-        C(110, 68, 18, 10),
-        D(110, 68, 6),
+        # Sweeping parrot crown, strong hooked left beak & clean upright back of head
+        P("M152 164 V76 C152 44 128 28 96 28 C58 28 32 56 32 98 H88", 10.4),
+        P("M88 98 C64 98 54 112 58 128 H88 V142 C88 156 104 164 124 164", 10.4),
+        P("M88 28 V142", 10.0),
+        # Bright iconic circular parrot eye + dot pupil
+        C(120, 72, 18, 9.6),
+        D(120, 72, 6.2),
     ],
 
     # 32. Supernova Launcher (com.supernova.launcher): 6-point concave starburst with small house inside
@@ -445,14 +482,15 @@ I = {
         P("M30 46 L42 54 M44 28 L50 40 M24 72 L36 74", 9),
     ],
 
-    # 39. Cat Printer (io.github.naitlee.catprinter): kawaii cat face above printer slot & paper receipt
+    # 39. Cat Printer (io.github.naitlee.catprinter): ultra-kawaii cat-eared thermal printer with cute face & paper receipt
     "cat_printer": [
-        P("M42 56 Q60 38 78 56 M114 56 Q132 38 150 56"),
-        C(60, 82, 14), C(132, 82, 14),
-        D(56, 78, 4), D(128, 78, 4),
-        P("M80 106 Q88 116 96 106 Q104 116 112 106", 10),
-        P("M30 132 H162"),
-        P("M56 132 V166 H136 V132", 10),
+        P("M32 132 V64 L44 30 L72 48 H120 L148 30 L160 64 V132", 9.4),
+        P("M52 67 Q65 57 78 67 M114 67 Q127 57 140 67", 8.6),
+        E(65, 92, 9, 11.5, 8.8), E(127, 92, 9, 11.5, 8.8),
+        P("M84 108 Q90 116 96 108 Q102 116 108 108", 8.6),
+        P("M24 132 H168", 9.6),
+        P("M54 132 V168 H138 V132", 9.4),
+        P("M74 150 H118", 8.2),
     ],
 
     # ================== BATCH 3: More Xposed/Proxy/FOSS (from refs_sheet_3) ==================
@@ -508,13 +546,13 @@ I = {
           for k, r in enumerate([13.5, 12.2, 11.0, 9.8, 8.6, 7.5, 6.4, 5.4, 4.5, 3.6, 2.8])],
     ],
 
-    # 45. Clash Mi (com.nebula.clashmi): minimalist cat head silhouette with flat eyes and 3 whiskers each side
+    # 45. Clash Mi (com.nebula.clashmi): roomy charming tall cat silhouette with relaxed flat eyes & crisp outer whiskers
     "clash_mi": [
-        P("M34 156 L46 42 L78 70 H114 L146 42 L158 156 Q96 164 34 156 Z"),
-        P("M64 96 H78 M114 96 H128", 11),
-        P("M90 110 H102", 10),
-        P("M52 110 H72 M50 124 H72 M52 138 H72", 9),
-        P("M120 110 H140 M120 124 H142 M120 138 H140", 9),
+        P("M34 158 L46 36 C47 26 54 24 62 32 L80 56 H112 L130 32 C138 24 145 26 146 36 L158 158 C160 166 154 168 144 168 H48 C38 168 32 166 34 158 Z", 9.8),
+        P("M64 94 H80 M112 94 H128", 9.6),
+        P("M90 108 H102 M96 108 V116", 8.6),
+        P("M52 114 L72 118 M50 132 L72 132", 8.6),
+        P("M140 114 L120 118 M142 132 L120 132", 8.6),
     ],
 
     # 46. Husi (fr.husi): sharp upward diamond-leaf floating above a bowl cradling wavy ribbons

@@ -148,9 +148,9 @@ Additional factual package/activity reference lookups (zero artwork/code/files):
 3. ORIGINAL WORK IN THIS REPOSITORY
 ===============================================================================
 
-All custom glyphs in custom/*.svg, the procedural glass tile generator
-(tools/make_glass.py), and all build/pipeline scripts in tools/ were written
-specifically for this project.
+All custom glyphs in custom/*.svg, the Android companion application in
+android/, the procedural glass tile generator (tools/make_glass.py), and all
+build/pipeline scripts in tools/ were written specifically for this project.
 
 ===============================================================================
 4. LICENSING SUMMARY
@@ -163,8 +163,9 @@ specifically for this project.
   material to be included in a combined CC BY-SA 4.0 artwork distribution
   provided this NOTICE, LICENSE-APACHE, license links, and the modification
   notes above are preserved.
-- Source code (tools/*.py and the generated Android APK stub) is licensed
-  under the Apache License, Version 2.0 (LICENSE-APACHE).
+- Source code (the Android companion app in android/, tools/*.py, and
+  generated build metadata) is licensed under the Apache License,
+  Version 2.0 (LICENSE-APACHE).
 
 ===============================================================================
 5. TRADEMARKS & DISCLAIMER
