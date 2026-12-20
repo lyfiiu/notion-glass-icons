@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.1.2 (2026-12-20)
+
+Community icon request batch — thanks to [@gyk13787101722](https://github.com/gyk13787101722) (#1) and [@GreatSolar](https://github.com/GreatSolar) (#2)! 社区图标适配批次，感谢 [@gyk13787101722](https://github.com/gyk13787101722)（#1）与 [@GreatSolar](https://github.com/GreatSolar)（#2）提交申请！
+
+- **新增 32 款社区申请应用适配（30 枚全新手绘图标 + 2 项现有图标精确映射）/ Added 32 community-requested apps (30 new custom hand-drawn icons + 2 catalog activity mappings)**，全套现包含 **20,721** 个独立图标、**64,283** 个组件与 **282** 个动态日历：
+  - **Issue #1（13 款）**：补全计划One II、光影边框、小天才（含国内/海外版）、星调、云析、AEGIS 模块冲突检测、CFreezer、Doula、DSH Go、MeiloX、OnePower、WeBox，以及红果短剧（海外版映射）
+  - **Issue #2（19 款）**：奥维互动地图、布丁扫描、德施曼智能、电建通、丁香妈妈、慧生活Life、数字尾巴、完美世界电竞、完美校园、一码贵州、一淘、一应黔行、优e家、CAD快速看图、Max+、Yamaha SoundBar、WorkBuddy、ZAKER，以及 70迈（精确映射）
+
 ## v1.1.1 (2026-12-18)
 
 Hotfix release verified on real Samsung One UI hardware. 实机验证热修复版本。
