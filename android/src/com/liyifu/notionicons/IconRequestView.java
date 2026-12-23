@@ -1,5 +1,6 @@
 package com.liyifu.notionicons;
 
+import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -15,10 +16,12 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.view.inputmethod.EditorInfo;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
@@ -27,6 +30,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.io.BufferedOutputStream;
@@ -558,26 +562,111 @@ public final class IconRequestView implements AppHost.TabPage {
         }
 
         String title = titleSb.toString();
+        String appNamesStr = appNames.toString();
         String components = buildComponentsBlock(selected);
-        String notes = "```xml\n" + buildAppfilterBlock(selected) + "\n```\n\nSubmitted from Notion Glass Icons v"
+        String sourceFooter = "Submitted from Notion Glass Icons v"
                 + BuildInfo.VERSION_NAME + " (" + BuildInfo.ICON_SHAPE + ")";
+        String fullNotes = "```xml\n" + buildAppfilterBlock(selected) + "\n```\n\n" + sourceFooter;
         String fullMarkdown = buildMarkdownReport(selected);
 
         String basePrefix = BuildInfo.ISSUES_NEW_URL
                 + "?template=icon_request.yml"
                 + "&title=" + urlEnc(title);
-        String fullUrl = basePrefix
-                + "&app_name=" + urlEnc(appNames.toString())
-                + "&components=" + urlEnc(components)
-                + "&notes=" + urlEnc(notes);
 
-        if (fullUrl.length() > MAX_GITHUB_URL_LEN) {
-            copyRawText(fullMarkdown);
-            Toast.makeText(ctx, Strings.reqGithubCopiedFallback(), Toast.LENGTH_LONG).show();
-            host.openUrl(basePrefix);
-        } else {
+        // Tier 1: Full prefill including app_name, components, and ready-to-paste XML notes
+        String fullUrl = basePrefix
+                + "&app_name=" + urlEnc(appNamesStr)
+                + "&components=" + urlEnc(components)
+                + "&notes=" + urlEnc(fullNotes);
+        if (fullUrl.length() <= MAX_GITHUB_URL_LEN) {
             host.openUrl(fullUrl);
+            return;
         }
+
+        // Tier 2: Compact prefill dropping redundant XML notes (~55-65 apps auto-prefilled)
+        String compactUrl = basePrefix
+                + "&app_name=" + urlEnc(appNamesStr)
+                + "&components=" + urlEnc(components)
+                + "&notes=" + urlEnc(sourceFooter);
+        if (compactUrl.length() <= MAX_GITHUB_URL_LEN) {
+            host.openUrl(compactUrl);
+            return;
+        }
+
+        // Tier 3: Very large batch — copy full Markdown to clipboard and guide the user clearly
+        copyRawText(fullMarkdown);
+        showLargeBatchDialog(selected.size(), basePrefix);
+    }
+
+    private void showLargeBatchDialog(int count, final String fallbackUrl) {
+        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
+
+        final Dialog dialog = new Dialog(ctx);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        LinearLayout card = UiKit.makeGlassCard(ctx, 22, 20, 20);
+
+        TextView badge = UiKit.makePillBadge(ctx, "GitHub Issue", UiKit.INFO_BG, UiKit.INFO_FG);
+        LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bLp.bottomMargin = UiKit.dp(ctx, 10);
+        card.addView(badge, bLp);
+
+        TextView titleTv = new TextView(ctx);
+        titleTv.setText(Strings.reqBatchDialogTitle(count));
+        titleTv.setTextColor(UiKit.TEXT_PRIMARY);
+        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f);
+        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+        card.addView(titleTv);
+
+        TextView bodyTv = new TextView(ctx);
+        bodyTv.setText(Strings.reqBatchDialogBody(count));
+        bodyTv.setTextColor(UiKit.TEXT_SECONDARY);
+        bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        bodyTv.setLineSpacing(UiKit.dpf(ctx, 3.5f), 1f);
+        bodyTv.setPadding(0, UiKit.dp(ctx, 10), 0, UiKit.dp(ctx, 18));
+        card.addView(bodyTv);
+
+        LinearLayout btnRow = new LinearLayout(ctx);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+
+        TextView btnCancel = UiKit.makeSecondaryButton(ctx, Strings.reqBatchDialogCancelBtn());
+        btnCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        btnRow.addView(btnCancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.85f));
+        btnRow.addView(UiKit.makeHorizontalSpacer(ctx, 8));
+
+        TextView btnOpen = UiKit.makePrimaryButton(ctx, Strings.reqBatchDialogOpenBtn());
+        btnOpen.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+                host.openUrl(fallbackUrl);
+            }
+        });
+        btnRow.addView(btnOpen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.25f));
+        card.addView(btnRow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
+        int dialogW = Math.min(UiKit.dp(ctx, 336), dm.widthPixels - UiKit.dp(ctx, 32));
+        ScrollView sv = new ScrollView(ctx);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.addView(card, new ViewGroup.LayoutParams(dialogW, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        FrameLayout wrapper = new FrameLayout(ctx);
+        wrapper.setPadding(UiKit.dp(ctx, 16), UiKit.dp(ctx, 16), UiKit.dp(ctx, 16), UiKit.dp(ctx, 16));
+        wrapper.addView(sv, new FrameLayout.LayoutParams(
+                dialogW, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        dialog.setContentView(wrapper);
+        dialog.show();
     }
 
     private static String urlEnc(String s) {

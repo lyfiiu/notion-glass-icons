@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.1.3 (2026-12-23)
+
+Community icon request batch & companion app fix — thanks to [@rjohnnyzw-hub](https://github.com/rjohnnyzw-hub) (#4)! 社区图标适配批次与配套应用修复，感谢 [@rjohnnyzw-hub](https://github.com/rjohnnyzw-hub)（#4）提交申请！
+
+- **新增 27 款社区申请应用适配（26 枚全新手绘图标 + 1 项现有图标精确映射）/ Added 27 community-requested apps (26 new custom hand-drawn icons + 1 catalog activity mapping)**，全套现包含 **20,747** 个独立图标、**64,310** 个组件与 **282** 个动态日历：
+  - **Issue #4（28 款，其中补全计划One II 已于 v1.1.2 适配）**：79GHz道闸雷达调试软件、豆包无水印解析、海康停车管家、恒信办公、快抖去水印、取件婆婆、锐捷睿易（复用 `ruijie_reyee`）、润月石图标、三星功能扩展、三星净化、什锦铺、实时窗、实时窗增强、遥测组件清理、翼支付、AnimTune 设置、Aura Player、BeaconSET、FaceID企业版、iOS26·免费、KeyLinker、Liquid Glass、MarsLinkProxy、One Widgets、Root My Galaxy、Veilo、YuePanel
+- **优化大批量 GitHub 申请预填 / Improved large-batch GitHub issue request prefill**：修复一次勾选约 18 个以上应用时预填 URL 超长回退为空白表单的问题——改为三段式自适应预填（约 60+ 款应用可直接自动填入 GitHub 表单，超大批量则弹出中英双语粘贴引导弹窗后再打开浏览器）/ Fixed URL-length overflow causing blank GitHub forms when requesting ~18+ apps at once: now uses 3-tier prefill (auto-prefilling ~60+ apps directly) with a clear bilingual clipboard-paste guidance dialog for ultra-large batches
+
 ## v1.1.2 (2026-12-20)
 
 Community icon request batch — thanks to [@gyk13787101722](https://github.com/gyk13787101722) (#1) and [@GreatSolar](https://github.com/GreatSolar) (#2)! 社区图标适配批次，感谢 [@gyk13787101722](https://github.com/gyk13787101722)（#1）与 [@GreatSolar](https://github.com/GreatSolar)（#2）提交申请！

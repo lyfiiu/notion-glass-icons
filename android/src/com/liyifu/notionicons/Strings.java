@@ -287,6 +287,20 @@ public final class Strings {
         return t("应用数量较多，完整内容已复制到剪贴板，请在 GitHub 页面直接粘贴",
                 "Large batch copied to clipboard — paste it into the GitHub issue page");
     }
+    public static String reqBatchDialogTitle(int count) {
+        return t("已复制 " + count + " 个应用信息",
+                "Copied " + count + " Apps to Clipboard");
+    }
+    public static String reqBatchDialogBody(int count) {
+        return t("你一次选择了 " + count + " 个应用，超出浏览器链接长度限制。\n\n完整的组件列表（ComponentInfo）和 appfilter.xml 代码已自动复制到剪贴板。点击下方按钮打开 GitHub 后，请先在表单的“组件 / Component(s)”或“备注 / Notes”框中粘贴，再点击提交，否则 Issue 正文会为空。",
+                "You selected " + count + " apps, which exceeds the browser URL length limit.\n\nThe full ComponentInfo list and appfilter.xml snippet have been copied to your clipboard. After opening GitHub, please paste them into the \"Component(s)\" or \"Notes\" field before submitting so the issue is not blank.");
+    }
+    public static String reqBatchDialogOpenBtn() {
+        return t("打开 GitHub", "Open GitHub");
+    }
+    public static String reqBatchDialogCancelBtn() {
+        return t("取消", "Cancel");
+    }
     public static String reqExportingZip() {
         return t("正在生成原图与配置压缩包...", "Building request ZIP with 192px icons...");
     }
