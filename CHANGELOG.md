@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v1.1.4 (2026-12-25)
+
+Community icon request batch & GitHub Mobile App prefill fix — thanks to [@famwf](https://github.com/famwf) (#8) and [@cabellcheng](https://github.com/cabellcheng) (#9)! 社区图标适配批次与 GitHub 客户端预填修复，感谢 [@famwf](https://github.com/famwf)（#8）与 [@cabellcheng](https://github.com/cabellcheng)（#9）提交申请！
+
+- **新增 15 款手绘图标适配 / Added 15 new hand-drawn custom icons**，全套现包含 **20,762** 个独立图标、**64,325** 个组件与 **282** 个动态日历：
+  - **新增应用**：Google Antigravity
+  - **Issue #8（12 款）**：超实惠加速、东东电竞、动漫共和国、界环、网飞猫、星黎、雪豹速清、Amalor、Aurora（橘猫）、Hide Thanox、NoActive、Xyner
+  - **Issue #9（2 款）**：灯塔专业版、bdFun
+- **彻底修复 GitHub 安卓客户端提交适配申请正文为空的问题 / Fixed blank issue body when submitting from GitHub Android App**：改用通用的 `?labels=icon+request&title=...&body=...` 标准 Markdown 预填参数（保留 3 段式超长自适应回退），同时兼容桌面网页版、手机浏览器与 GitHub 安卓客户端 / Switched from YAML form query parameters (which the GitHub Android app ignores) to standard `?labels=icon+request&title=...&body=...` Markdown prefill with 3-tier length fallback, fixing empty issue bodies across desktop web, mobile browsers, and the GitHub Android app
+
 ## v1.1.3 (2026-12-23)
 
 Community icon request batch & companion app fix — thanks to [@rjohnnyzw-hub](https://github.com/rjohnnyzw-hub) (#4)! 社区图标适配批次与配套应用修复，感谢 [@rjohnnyzw-hub](https://github.com/rjohnnyzw-hub)（#4）提交申请！

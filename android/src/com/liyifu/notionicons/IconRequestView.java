@@ -542,6 +542,16 @@ public final class IconRequestView implements AppHost.TabPage {
         return sb.toString();
     }
 
+    private static String buildCompactMarkdown(List<PackIndex.InstalledApp> selected, String appNamesStr) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("### App name / 应用名称\n\n").append(appNamesStr).append("\n\n");
+        sb.append("### Component(s) / 组件\n\n```text\n");
+        sb.append(buildComponentsBlock(selected));
+        sb.append("\n```\n\nSubmitted from Notion Glass Icons v").append(BuildInfo.VERSION_NAME)
+                .append(" (`").append(BuildInfo.ICON_SHAPE).append("`)\n");
+        return sb.toString();
+    }
+
     private void submitToGithub() {
         List<PackIndex.InstalledApp> selected = getSelectedApps();
         if (selected.isEmpty()) return;
@@ -563,31 +573,24 @@ public final class IconRequestView implements AppHost.TabPage {
 
         String title = titleSb.toString();
         String appNamesStr = appNames.toString();
-        String components = buildComponentsBlock(selected);
-        String sourceFooter = "Submitted from Notion Glass Icons v"
-                + BuildInfo.VERSION_NAME + " (" + BuildInfo.ICON_SHAPE + ")";
-        String fullNotes = "```xml\n" + buildAppfilterBlock(selected) + "\n```\n\n" + sourceFooter;
         String fullMarkdown = buildMarkdownReport(selected);
+        String compactMarkdown = buildCompactMarkdown(selected, appNamesStr);
 
+        // Use standard title/body/labels query params (without YAML template=) so BOTH
+        // GitHub Web (desktop/mobile) AND the GitHub Android App reliably prefill the body.
         String basePrefix = BuildInfo.ISSUES_NEW_URL
-                + "?template=icon_request.yml"
+                + "?labels=" + urlEnc("icon request")
                 + "&title=" + urlEnc(title);
 
-        // Tier 1: Full prefill including app_name, components, and ready-to-paste XML notes
-        String fullUrl = basePrefix
-                + "&app_name=" + urlEnc(appNamesStr)
-                + "&components=" + urlEnc(components)
-                + "&notes=" + urlEnc(fullNotes);
+        // Tier 1: Full Markdown report (table + components + ready-to-paste appfilter.xml)
+        String fullUrl = basePrefix + "&body=" + urlEnc(fullMarkdown);
         if (fullUrl.length() <= MAX_GITHUB_URL_LEN) {
             host.openUrl(fullUrl);
             return;
         }
 
-        // Tier 2: Compact prefill dropping redundant XML notes (~55-65 apps auto-prefilled)
-        String compactUrl = basePrefix
-                + "&app_name=" + urlEnc(appNamesStr)
-                + "&components=" + urlEnc(components)
-                + "&notes=" + urlEnc(sourceFooter);
+        // Tier 2: Compact Markdown (app names + ComponentInfo block, fits ~55-65 apps)
+        String compactUrl = basePrefix + "&body=" + urlEnc(compactMarkdown);
         if (compactUrl.length() <= MAX_GITHUB_URL_LEN) {
             host.openUrl(compactUrl);
             return;
