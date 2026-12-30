@@ -1,5 +1,14 @@
 # Changelog / 更新日志
 
+## v1.2.3 (2026-12-30)
+
+Community PR release — huge thanks to [@brokenstring777](https://github.com/brokenstring777) for [#18](https://github.com/lyfiiu/notion-glass-icons/pull/18) and [#19](https://github.com/lyfiiu/notion-glass-icons/pull/19)! 社区 PR 合并更新版本，非常感谢 [@brokenstring777](https://github.com/brokenstring777) 贡献的两个高质量 PR！
+
+- **PR #18 — 新增 18 枚社区手绘 SVG 图标与 26 条组件映射 / Added 18 community-contributed SVGs & 26 component mappings**，全套现包含 **20,913** 枚独立图标、**64,484** 个公开组件与 **282** 个动态日历：
+  - **新增手绘图标（18 枚）**：喜马拉雅（`ximalaya_cn`）、虎牙直播（`huya_cn`）、58同城（`wuba_cn`）、iHerb（`iherb_app`）、TP-LINK 物联（`tplink_ipc`）、默沙东诊疗手册（`msd_manual`）、丁香园用药助手（`dxy_drug`）、医考帮（`yikaobang_cn`）、KowSU Pro（`kowsu_pro`）、AutoX.js（`autox_js`）、ColorOS17HomeToolkit（`c17_toolkit`）、FKColorOS（`fk_coloros`）、eID（`eid_card`）、模真真（`mozhenzhen_cn`）、SuperMedia Player（`supermedia_player`）、Anymo（`anymo_app`）、Kin（`kin_app`）、Eta（`eta_app`）
+  - **组件映射补全**：补充 `dsh_go` 的 4 个桌面图标别名（`LauncherFrost` / `LauncherInk` / `LauncherMistAlt` / `LauncherNight`），以及 `com.coloros.ocrscanner`、`com.larus.nova`、`com.oplus.phonemanagerlite`、`com.tencent.lolm` 的精确组件映射
+- **PR #19 — 玻璃底板工具扩展 / Glass Tile Generator Extension**：为 `tools/make_glass.py` 新增可选 `--crystal-roundrect` 参数，支持基于 SDF 法线纯算法生成 `r=30%` 连续圆角的深色/浅色/自适应透明液态玻璃底板（默认输出保持完全不变）
+
 ## v1.2.2 (2026-12-29)
 
 Icon polish — redrawn Wenku8 (`轻小说文库`) with a crisp, hair-simplified 3/4 side-profile silhouette! 图标精修：重绘「轻小说文库（`wenku8_flutter`）」图标，采用与原图一致的优雅 3/4 侧脸轮廓并精简发丝线条，在方圆/圆形底板及 72px 桌面尺寸下更清晰耐看。
