@@ -1,5 +1,9 @@
 # Changelog / 更新日志
 
+## v1.2.4 (2026-12-31)
+
+Character icon polish — upgraded **JMComicX** (`jmcomicx`), **bilimiao** (`bilimiao`), and **取件婆婆** (`qujian_popo`) with freshly redrawn native-reference Notion line art! 角色图标精修：换新 **JMComicX**（`jmcomicx`）、**bilimiao**（`bilimiao`）与 **取件婆婆**（`qujian_popo`）3 枚基于原生应用图标重绘的新版手绘线稿，提升原图还原度与 72px 桌面辨识度。
+
 ## v1.2.3 (2026-12-30)
 
 Community PR release — huge thanks to [@brokenstring777](https://github.com/brokenstring777) for [#18](https://github.com/lyfiiu/notion-glass-icons/pull/18) and [#19](https://github.com/lyfiiu/notion-glass-icons/pull/19)! 社区 PR 合并更新版本，非常感谢 [@brokenstring777](https://github.com/brokenstring777) 贡献的两个高质量 PR！
