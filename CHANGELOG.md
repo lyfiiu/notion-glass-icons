@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.2.5 (2027-01-01)
+
+Community icon request batch — thanks to [@jose-source711](https://github.com/jose-source711) (#20) and [@Kun2086](https://github.com/Kun2086) (#22 / #21) for uploading crystal-clear original icon collages! 社区图标适配批次，感谢 [@jose-source711](https://github.com/jose-source711)（#20）与 [@Kun2086](https://github.com/Kun2086)（#22 / #21）附带高清原图拼图提交申请！
+
+- **新增 16 枚全新手绘社区图标（覆盖 17 个组件）/ Added 16 new hand-drawn custom icons covering 17 app components**，全套现包含 **20,929** 枚独立图标、**64,501** 个公开组件与 **282** 个动态日历：
+  - **Issue #20（9 款）**：风页（`swiftbrowser`）、火龙免费漫剧（`huolong_manju`）、汽水伴侣（`qishui_companion`）、氢拟物 iOS版（`qingni_ios`）、CatTV（`cattv_mobile`）、iOS Icon Pack for vivo（`ios_pack_vivo`）、SmartisanOS（`smartisan_pack`）、Stellar（`stellar_manager`，同时适配两个主入口）、vivo远控PC（`vivo_remote_pc`）
+  - **Issue #22 / #21（8 款，其中 Stellar 与 #20 同步适配双入口）**：灯塔加速器（`beaconlink_vpn`）、好课在线（`haozaixian_edu`）、霓虹深渊2（`neon_abyss2`）、未成年人模式（`zui_minor_mode`）、应用商店（`zui_app_market`）、AfuseKt（`afusekt`）、GRID™ Legends（`grid_legends`）、Stellar（`stellar_manager`）
+
 ## v1.2.4 (2026-12-31)
 
 Character icon polish — upgraded **JMComicX** (`jmcomicx`), **bilimiao** (`bilimiao`), and **取件婆婆** (`qujian_popo`) with freshly redrawn native-reference Notion line art! 角色图标精修：换新 **JMComicX**（`jmcomicx`）、**bilimiao**（`bilimiao`）与 **取件婆婆**（`qujian_popo`）3 枚基于原生应用图标重绘的新版手绘线稿，提升原图还原度与 72px 桌面辨识度。
