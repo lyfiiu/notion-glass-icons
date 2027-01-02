@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v1.2.7 (2027-01-02)
+
+Icon polish release — refined 5 icons for cleaner 72px readability and 1:1 original-shape accuracy! 图标精修版本：重绘并优化 5 枚图标，显著提升 72px 桌面辨识度与原图几何还原度。
+
+- **3 枚二次元角色图标极简粗线重绘 / 3 Anime Character Icons Redrawn (Kazumi & Xiyu Bold-Line Style)**：
+  - **AuvFun**（`auvfun`）、**JMComic3 / JMComicX**（`jmcomicx`）、**云·异环**（`yihuan_cloud`）：统一采用大头特写构图与极简粗线笔触（对齐 `kazumi` / `xiyu` 画风），大幅提升小尺寸桌面清晰度与风格一致性。
+- **2 枚极简图形图标原图精准描摹 / 2 Geometric Icons Traced 1:1 from Originals**：
+  - **Kbattery**（`kbattery`）：精确还原水平尖角六瓣柔角齿轮外框与实心圆芯。
+  - **Shadowrocket**（`shadowrocket_cn`）：精确还原一体流线箭身、弧形尾翼、半圆喷口、圆形舷窗与下尖镂空水滴尾焰。
+
 ## v1.2.6 (2027-01-02)
 
 Community icon request batch — thanks to [@ruguanzhang-afk](https://github.com/ruguanzhang-afk) (#23), [@GZX467](https://github.com/GZX467) (#24), and [@llleeeggg](https://github.com/llleeeggg) (#25)! 社区图标适配批次，感谢 [@ruguanzhang-afk](https://github.com/ruguanzhang-afk)（#23）、[@GZX467](https://github.com/GZX467)（#24）与 [@llleeeggg](https://github.com/llleeeggg)（#25）提交申请并附带高清原图拼图！
