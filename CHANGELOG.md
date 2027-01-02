@@ -1,5 +1,14 @@
 # Changelog / 更新日志
 
+## v1.2.6 (2027-01-02)
+
+Community icon request batch — thanks to [@ruguanzhang-afk](https://github.com/ruguanzhang-afk) (#23), [@GZX467](https://github.com/GZX467) (#24), and [@llleeeggg](https://github.com/llleeeggg) (#25)! 社区图标适配批次，感谢 [@ruguanzhang-afk](https://github.com/ruguanzhang-afk)（#23）、[@GZX467](https://github.com/GZX467)（#24）与 [@llleeeggg](https://github.com/llleeeggg)（#25）提交申请并附带高清原图拼图！
+
+- **新增 38 款社区申请应用适配（32 枚全新手绘图标 + 6 项现有图标精准复用映射）/ Added 38 community-requested apps (32 new hand-drawn custom icons + 6 exact catalog mappings)**，全套现包含 **20,961** 枚独立图标、**64,539** 个公开组件与 **282** 个动态日历：
+  - **Issue #23（8 款：7 新绘 + 1 复用）**：广轻智慧校园3.0（`gdqy_campus`）、鹿谷社区（`lugu_community`）、小元（`xiaoyuan_ai`）、Agent-VScreen（`agent_vscreen`）、AuvFun（`auvfun`）、HANi（`han1me_viewer`）、SIM Air（`sim_air`），以及精准复用 JMComic3（`jmcomicx`）
+  - **Issue #24（6 款全自绘）**：游龙工具（`youlong_tool`）、云·异环（`yihuan_cloud`）、Folia（`folia_app`）、Hoshivetw（`hoshivetw`）、KK键盘（`kk_keyboard`）、Mineradio（`mineradio`）
+  - **Issue #25（24 款：19 新绘 + 5 复用）**：百分网游戏盒子（`byfen_market`）、壁纸蓝盒（`bizhi_lanhe`）、大连交通e出行（`dalian_metro`）、懂球帝（`dongqiudi`）、钢琴块 3（`piano_tiles_3`）、蓝河工具箱（`lanhe_toolbox`）、联想（`lenovo_club`）、外星仔加速器（`etalien_booster`）、希沃品课（`seewo_pinco`）、小鸡模拟器（`xiaoji_emulator`）、星野（`xingye`）、音乐剪辑（`imxiaoyu_musiceditor`）、掌上道聚城（`tencent_djcity`）、自动精灵（`zdanjian`）、iTEST爱考试（`unipus_itest`）、Kbattery（`kbattery`）、OrbitV（`orbitv`）、Shadowrocket（`shadowrocket_cn`）、Tofai（`tofai`），以及精准复用葫芦侠（`huluxia_3`）、快影（`kwaicut`）、会说话的汤姆猫2（`talking_tom_2`）、我的汤姆猫（`talking_tom`）、植物大战僵尸2（`plants_vs_zombies_2`）
+
 ## v1.2.5 (2027-01-01)
 
 Community icon request batch — thanks to [@jose-source711](https://github.com/jose-source711) (#20) and [@Kun2086](https://github.com/Kun2086) (#22 / #21) for uploading crystal-clear original icon collages! 社区图标适配批次，感谢 [@jose-source711](https://github.com/jose-source711)（#20）与 [@Kun2086](https://github.com/Kun2086)（#22 / #21）附带高清原图拼图提交申请！
